@@ -1,4 +1,4 @@
-# 0013. Quality gates: Lighthouse and Playwright visual check
+# 0012. Quality gates: Lighthouse and Playwright visual check
 
 - Status: Accepted
 - Date: 2026-12-05

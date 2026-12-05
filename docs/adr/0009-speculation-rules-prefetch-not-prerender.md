@@ -1,4 +1,4 @@
-# 0010. Speculation rules: prefetch, not prerender
+# 0009. Speculation rules: prefetch, not prerender
 
 - Status: Accepted
 - Date: 2026-12-05
@@ -18,7 +18,7 @@ Prerender was tried and rejected (PR #66, closed):
 
 ## Consequences
 
-- Clicks already feel near-instant: pages are small, CSS is inlined (0006), and view transitions mask the swap (0011).
+- Clicks already feel near-instant: pages are small, CSS is inlined (0005), and view transitions mask the swap (0010).
 - Our rules and Speed Brain's don't conflict; the browser takes the most eager matching rule.
 - Revisit prerender if analytics moves to a script we control (then gate it on `document.prerendering`). `src/scripts/webmentions.ts` would also need to wait for activation; #66 has that change.
 - No eager prefetch tier: the home page links ~66 posts, so eager prefetch would download dozens of pages.

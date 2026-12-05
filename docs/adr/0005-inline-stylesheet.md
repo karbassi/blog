@@ -1,4 +1,4 @@
-# 0006. Inline the stylesheet
+# 0005. Inline the stylesheet
 
 - Status: Accepted
 - Date: 2026-12-05

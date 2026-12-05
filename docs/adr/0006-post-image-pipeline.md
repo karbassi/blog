@@ -1,4 +1,4 @@
-# 0007. Post image pipeline: intrinsic sizes, WebP, eager LCP
+# 0006. Post image pipeline: intrinsic sizes, WebP, eager LCP
 
 - Status: Accepted
 - Date: 2026-12-05

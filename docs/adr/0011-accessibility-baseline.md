@@ -1,4 +1,4 @@
-# 0012. Accessibility baseline
+# 0011. Accessibility baseline
 
 - Status: Accepted
 - Date: 2026-12-05

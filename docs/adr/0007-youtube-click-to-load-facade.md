@@ -1,4 +1,4 @@
-# 0008. Click-to-load facade for YouTube embeds
+# 0007. Click-to-load facade for YouTube embeds
 
 - Status: Accepted
 - Date: 2026-12-05

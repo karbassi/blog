@@ -1,4 +1,4 @@
-# 0003. Canonical host is karbassi.com/blog/
+# 0002. Canonical host is karbassi.com/blog/
 
 - Status: Accepted
 - Date: 2026-12-05

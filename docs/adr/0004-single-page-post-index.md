@@ -1,4 +1,4 @@
-# 0005. Home page lists every post, no pagination
+# 0004. Home page lists every post, no pagination
 
 - Status: Accepted
 - Date: 2026-12-05

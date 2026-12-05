@@ -1,4 +1,4 @@
-# 0009. Frame-deny headers; no script CSP yet
+# 0008. Frame-deny headers; no script CSP yet
 
 - Status: Accepted
 - Date: 2026-12-05

@@ -1,4 +1,4 @@
-# 0004. Publish Markdown copies of posts and llms.txt
+# 0003. Publish Markdown copies of posts and llms.txt
 
 - Status: Accepted
 - Date: 2026-12-05
@@ -17,5 +17,5 @@ Readers and LLM tools increasingly want clean text instead of HTML. The llms.txt
 
 ## Consequences
 
-- Speculation rules exclude `*.md` and `*.txt` (0010).
-- Original image files stay in the repo even when WebP copies exist, because the Markdown copies reference them (0007).
+- Speculation rules exclude `*.md` and `*.txt` (0009).
+- Original image files stay in the repo even when WebP copies exist, because the Markdown copies reference them (0006).

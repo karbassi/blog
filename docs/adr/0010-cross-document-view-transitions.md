@@ -1,4 +1,4 @@
-# 0011. Cross-document view transitions in CSS
+# 0010. Cross-document view transitions in CSS
 
 - Status: Accepted
 - Date: 2026-12-05
@@ -20,5 +20,5 @@ No Astro `<ClientRouter />`, no JS.
 ## Consequences
 
 - Chrome/Edge 126+ and Safari 18.2+ animate; Firefox and older browsers navigate normally.
-- Works with prefetched pages (0010).
+- Works with prefetched pages (0009).
 - A post-title morph (list → post) was skipped: it needs unique per-item `view-transition-name`s in templates for little gain.
