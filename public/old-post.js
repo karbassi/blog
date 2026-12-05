@@ -1,12 +1,16 @@
-// Old-post banner: shows "This post is from YYYY, N years ago" once a post is 5+ years old.
-// Runs synchronously right after the <aside>, so the banner never shifts the layout.
+// Old-post banner: inserts "This post is from YYYY, N years ago" once a post is 5+ years old.
+// Loaded as <script src data-date> where the banner belongs; runs synchronously, so nothing shifts.
 (function (s) {
-  var e = s && s.previousElementSibling, d, n, y;
-  if (!e || !e.dataset.date) return;
-  d = new Date(e.dataset.date);
+  var d, n, y, e;
+  if (!s || !s.dataset.date) return;
+  d = new Date(s.dataset.date);
   n = new Date();
   y = n.getUTCFullYear() - d.getUTCFullYear();
   if (n.getUTCMonth() * 32 + n.getUTCDate() < d.getUTCMonth() * 32 + d.getUTCDate()) y--;
-  e.hidden = y < 5;
-  if (y >= 5) e.textContent = 'This post is from ' + d.getUTCFullYear() + ', ' + y + ' years ago. Links, tools and advice may be out of date.';
+  if (y < 5) return;
+  e = document.createElement('aside');
+  e.className = 'old-post-banner';
+  e.setAttribute('role', 'note');
+  e.textContent = 'This post is from ' + d.getUTCFullYear() + ', ' + y + ' years ago. Links, tools and advice may be out of date.';
+  s.before(e);
 })(document.currentScript);

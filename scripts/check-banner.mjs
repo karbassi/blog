@@ -1,5 +1,5 @@
-// Old-post banner: every post page carries the empty banner + script, and
-// public/old-post.js shows the right text at fixed dates (the 5-year rule lives only there).
+// Old-post banner: every post page loads public/old-post.js with its date, and the script
+// inserts the right banner at fixed dates (the 5-year rule lives only there).
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import vm from 'node:vm';
@@ -15,24 +15,28 @@ for (const d of readdirSync(dist, { withFileTypes: true })) {
   const t = page.match(/class="dt-published" datetime="([^"]+)"/);
   if (!t) continue;
   checked++;
-  const banner = `<aside class="old-post-banner" role="note" data-date="${t[1]}" hidden></aside><script src="/blog/old-post.js"></script>`;
-  assert.ok(page.includes(banner), `banner + script missing or wrong in dist/${p}`);
+  assert.ok(page.includes(`<script src="/blog/old-post.js" data-date="${t[1]}"></script>`), `old-post.js tag missing or wrong in dist/${p}`);
 }
 assert.ok(checked > 0, 'no post pages checked');
 
 const js = read('old-post.js');
 assert.ok(js.length < 1024, `old-post.js is ${js.length} bytes; keep it under 1 KB`);
 const run = (date, now) => {
-  const el = { dataset: { date }, hidden: true, textContent: '' };
+  const inserted = [];
+  const script = { dataset: { date }, before: (el) => inserted.push(el) };
+  const document = {
+    currentScript: script,
+    createElement: (tag) => ({ tag, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }),
+  };
   class FakeDate extends Date {
     constructor(...a) {
       super(...(a.length ? a : [now]));
     }
   }
-  vm.runInNewContext(js, { Date: FakeDate, document: { currentScript: { previousElementSibling: el } } });
-  return el;
+  vm.runInNewContext(js, { Date: FakeDate, document });
+  return inserted;
 };
-// [post date, now, expected text or null for hidden]
+// [post date, now, expected text or null for no banner]
 const cases = [
   ['2007-10-08T00:00:00.000Z', '2026-12-04T00:00:00Z', 'This post is from 2007, 19 years ago. Links, tools and advice may be out of date.'],
   ['2007-10-08T00:00:00.000Z', '2026-10-07T00:00:00Z', 'This post is from 2007, 18 years ago.'],
@@ -41,9 +45,17 @@ const cases = [
   ['2026-12-01T00:00:00.000Z', '2026-12-04T00:00:00Z', null],
 ];
 for (const [date, now, text] of cases) {
-  const el = run(date, now);
-  assert.equal(el.hidden, !text, `hidden wrong for ${date} at ${now}`);
-  if (text) assert.ok(el.textContent.startsWith(text), `text wrong for ${date} at ${now}: ${el.textContent}`);
+  const out = run(date, now);
+  if (!text) {
+    assert.equal(out.length, 0, `no banner expected for ${date} at ${now}`);
+    continue;
+  }
+  assert.equal(out.length, 1, `one banner expected for ${date} at ${now}`);
+  const [el] = out;
+  assert.equal(el.tag, 'aside');
+  assert.equal(el.className, 'old-post-banner');
+  assert.equal(el.attrs.role, 'note');
+  assert.ok(el.textContent.startsWith(text), `text wrong for ${date} at ${now}: ${el.textContent}`);
 }
 
 console.log(`check-banner: ok (${checked} posts, ${cases.length} script cases, old-post.js ${js.length} bytes)`);
