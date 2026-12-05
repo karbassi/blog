@@ -614,6 +614,28 @@ Run started 2026-12-04 19:13 CST. Lead: Opus 5.5 (`claude-opus-5-5`), worktree `
 - CP3 notes for later (validator round 2, non-blocking): `cloudflare-redirects.md` line 5 still mentions a "bash (heredoc)" block that no longer exists, and line 32 says `_redirects` holds only the QUnit moves (D36 added the draft rule); unused bindings in `check-legacy.mjs:14-15` and `recover-personal.mjs:15,79`; `legacy-urls.csv:8` truncated `remove-temp-folder-con...` row is harmless (2 extra Bulk entries); draft `personal/2005-07-13-love-your-job` has title "Note to Self #130705" (Ali review); locally, rebuilding `dist` under a running `wrangler dev` needs a wrangler restart.
 - Commit: "Add redirect generation, CI, and recovered personal drafts" (SHA, CI run and AC12 result in the CP4 entry).
 
+### CP4 — prepared, waiting on Ali (no ⚠ step run)
+
+- CP3 commit SHA: `43625cb`, pushed to `origin/claude/blog-refresh-build-72851c` (D29). CI run 47474197972: **success** (Build and check ✓, Lint workflows ✓; External links ✗ = the non-blocking job, external-site rot).
+- AC12 break test: throwaway `claude/ci-break-test` (commit `011d576`, `posts.ts` draft filter → `true`). CI run 47474391728: **failure** at "Draft leak check" (`LEAK DIR dist/free-games/`, `LEAK DIR dist/interactive-example/`, 2 `LEAK URL` in archive). Branch deleted remote + local, temp worktree removed.
+- T15 (Haiku): `.github/workflows/deploy.yml` (push to main + workflow_dispatch; build with `vars.PUBLIC_CF_BEACON_TOKEN`; `npx wrangler deploy` with the two secrets in the deploy step only; `contents: read`; `concurrency: deploy`; repo guard). Validator (Opus, fresh) round 1 **ALL PASS**: actionlint clean (both workflows); beacon present with `PUBLIC_CF_BEACON_TOKEN=test123` and absent when empty (check-indieweb); `wrangler deploy --dry-run` reads 231 files from dist, exit 0.
+- D39 (T15 notes for Ali, not fixed): deploy.yml runs in parallel with ci.yml, so a push to main can deploy even if a CI check fails (only `astro check` gates it). Hardening option: trigger deploy on `workflow_run` of CI. Actions pinned to major tags, same as ci.yml. `wrangler.jsonc` doesn't set `workers_dev`; check at step 3a whether the workers.dev URL stays on.
+- D40 (step 3a must be committed before step 4): the route added to `wrangler.jsonc` at step 3a must be committed on this branch before the merge, or the first main deploy (`routes: []`) would drop the karbassi.com route.
+- Note: GitHub reports 42 Dependabot alerts on `main` (Jekyll-era Gemfile.lock). The Gemfile is deleted on this branch, so they close on merge.
+
+#### Cutover runbook (each ⚠ needs Ali's yes; run from this worktree)
+
+1. ⚠ First deploy (workers.dev only; `routes: []`): `npx wrangler login` (Ali, once), then `npx wrangler deploy`. Read the `https://blog.<subdomain>.workers.dev` URL from the output, then: `node scripts/check-urls.mjs --base https://blog.<subdomain>.workers.dev` (104/104). Also validate `https://blog.<subdomain>.workers.dev/blog/feed.xml` at validator.w3.org/feed (R26/D16).
+2. ⚠ Ali makes a Cloudflare API token (Account: Workers Scripts Edit; Zone karbassi.com: Workers Routes Edit) and gets the Web Analytics beacon token, then: `gh secret set CLOUDFLARE_API_TOKEN --repo karbassi/blog`, `gh secret set CLOUDFLARE_ACCOUNT_ID --repo karbassi/blog`, `gh variable set PUBLIC_CF_BEACON_TOKEN --repo karbassi/blog` (each prompts for the value; nothing echoed).
+3. ⚠ a. Set `"routes": [{ "pattern": "karbassi.com/blog*", "zone_name": "karbassi.com" }]` in `wrangler.jsonc`, commit on this branch (D40), `npx wrangler deploy`. b. ali.codes Single Redirect, ordered first: `docs/refresh/cloudflare-redirects.md` § "Step 3b". Verify per the step-3 list above, then `node scripts/check-urls.mjs --base https://karbassi.com`, plus `node scripts/check-urls.mjs --base https://www.ali.codes --expect-host-redirect https://karbassi.com` and the same with `https://ali.codes`. Rollback: `cloudflare-redirects.md` § "Rollback (R11)".
+4. Open a PR from `claude/blog-refresh-build-72851c` to `main` (`gh pr create --base main`), merge only on Ali's go-ahead; watch the Deploy workflow succeed.
+5. ⚠ `gh api -X DELETE repos/karbassi/blog/pages`, then `curl -sIL http://karbassi.github.io/blog/javascript-ucfirst/ | grep -iE '^(HTTP|location)'` (≤ 2 hops to `https://karbassi.com/blog/javascript-ucfirst/`).
+6. ⚠ DNS in karbassi.com: proxied `AAAA` records `tech` and `blog` → `100::` (via `cf` or the API; find with `cf cli search dns`).
+7. ⚠ Bulk Redirects + `?p=58` + catch-alls: `cloudflare-redirects.md` § "Step 7" (sets `CLOUDFLARE_API_TOKEN` with the account-level list/ruleset permissions listed there; separate from the deploy token).
+8. `node scripts/check-legacy.mjs --live` (100% of mappable rows; the one `exception (D36)` line is expected), then `curl -sIL http://tech.karbassi.com/2007/11/06/leopard-turn-off-bonjour-mdnsresponder/` and `.../2011/11/09/stdin-is-not-a-tty/`. An extra http→https hop = "Always Use HTTPS" ordering (D38).
+9. ⚠ Ali, manual: webmention.io sign-in (rel=me; if it wants the domain root, rel=me links go on the `karbassi.com` repo homepage, separate repo), brid.gy for Bluesky + Mastodon, Mastodon profile link to `https://karbassi.com/blog/`.
+- Also for Ali (D21): real Lighthouse perf score, `npx lighthouse https://karbassi.com/blog/ --only-categories=performance --view` after step 3.
+
 ### CP2 build notes
 
 - D15 (parallel builds): CP2 builders edit their owned files in the worktree but build and test in a private copy (`rsync` of the worktree to `/tmp/blog-refresh/<task>/work`, excluding `node_modules`, `dist`, `.astro`, `.wrangler`, with `node_modules` symlinked), each on its own port, so six builders never clobber one shared `dist/`.
