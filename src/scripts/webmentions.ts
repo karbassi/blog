@@ -114,4 +114,9 @@ async function init(): Promise<void> {
   }
 }
 
-void init();
+// A speculatively prerendered page must not hit webmention.io until the visitor actually lands on it.
+if ((document as Document & { prerendering?: boolean }).prerendering) {
+  document.addEventListener('prerenderingchange', () => void init(), { once: true });
+} else {
+  void init();
+}
