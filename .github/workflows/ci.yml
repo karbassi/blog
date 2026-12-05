@@ -39,8 +39,8 @@ jobs:
       - name: Build (astro check + astro build)
         run: npm run build
 
-      - name: Schema tests
-        run: node --test tests/schema.test.mjs
+      - name: Unit tests
+        run: npm test
 
       - name: Draft leak check
         run: node scripts/check-drafts.mjs
@@ -50,9 +50,6 @@ jobs:
 
       - name: Taxonomy check
         run: node scripts/check-taxonomy.mjs
-
-      - name: Banner check
-        run: node scripts/check-banner.mjs
 
       - name: IndieWeb check (no beacon without token)
         run: node scripts/check-indieweb.mjs --expect-no-beacon

@@ -322,12 +322,19 @@ footer p {
   text-decoration: underline;
 }
 
-/* Old-post banner */
-.old-post-banner {
-  margin: 0 0 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--accent-fg);
-  border-radius: 6px;
+/* Post age: "(19 years ago)" appended to .post-meta by public/old-post.js */
+.post-age {
+  margin-left: calc(0.25em - 0.6rem); /* a word space after the date, not the .post-meta flex gap */
+  color: var(--muted);
+}
+
+/* Static line on posts 5+ years old (rendered at build time, so nothing shifts) */
+.old-post {
+  display: inline-block;
+  margin: 0.25rem 0 1rem;
+  padding: 0.1em 0.5em;
+  border-radius: 4px;
+  font-size: 0.875em;
   background: var(--accent-bg);
   color: var(--accent-fg);
 }
