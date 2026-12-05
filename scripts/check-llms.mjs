@@ -121,6 +121,21 @@ async function main() {
     }
   }
 
+  // Production drops the charset unless public/_headers sets it (wrangler dev adds it, so the CI curl
+  // probe alone can't catch a missing rule).
+  const headers = await read('_headers');
+  if (headers !== null) {
+    const rules = [
+      ['/blog/*.md', 'text/markdown; charset=utf-8'],
+      ['/blog/llms.txt', 'text/plain; charset=utf-8'],
+      ['/blog/llms-full.txt', 'text/plain; charset=utf-8'],
+    ];
+    for (const [route, type] of rules) {
+      const block = new RegExp(`^${route.replace(/[.*]/g, '\\$&')}[ \\t]*\\n(?:[ \\t]+.*\\n)*?[ \\t]+Content-Type:[ \\t]*${type.replace(/[.]/g, '\\.')}[ \\t]*$`, 'mi');
+      if (!block.test(headers)) fail(`_headers: no "Content-Type: ${type}" rule for ${route}`);
+    }
+  }
+
   console.log(`posts: ${published.length} published, ${drafts.length} draft; llms.txt blog links: ${linkCount}`);
   for (const f of failures) console.log(`FAIL ${f}`);
   console.log(failures.length ? `${failures.length} failure(s)` : 'OK');
