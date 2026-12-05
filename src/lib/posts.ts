@@ -97,6 +97,7 @@ export function toMdPost(entry: Post): MdPost {
     url: new URL(postUrl(entry), ORIGIN).href,
     date: data.date,
     updated: data.updated,
+    changes: data.changes,
     type: data.type,
     linkUrl: data.link_url,
     tags: data.tags,

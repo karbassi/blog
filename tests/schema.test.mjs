@@ -30,3 +30,38 @@ test('valid link passes', () => {
   assert.deepEqual(r.data.tags, []);
   assert.equal(r.data.draft, false);
 });
+
+test('changes set updated to the newest entry', () => {
+  const r = postSchema.safeParse({
+    title: 'A',
+    date: '2008-01-01',
+    changes: [
+      { date: '2020-05-01', note: 'Fixed a typo.' },
+      { date: '2026-12-05', note: 'Replaced dead links.' },
+    ],
+  });
+  assert.equal(r.success, true);
+  assert.equal(r.data.updated.toISOString().slice(0, 10), '2026-12-05');
+});
+
+test('change dated before the post fails', () => {
+  const r = postSchema.safeParse({ title: 'A', date: '2008-01-01', changes: [{ date: '2007-01-01', note: 'x' }] });
+  assert.equal(r.success, false);
+});
+
+test('changes out of order fail', () => {
+  const r = postSchema.safeParse({
+    title: 'A',
+    date: '2008-01-01',
+    changes: [
+      { date: '2026-01-01', note: 'b' },
+      { date: '2020-01-01', note: 'a' },
+    ],
+  });
+  assert.equal(r.success, false);
+});
+
+test('empty change note fails', () => {
+  const r = postSchema.safeParse({ title: 'A', date: '2008-01-01', changes: [{ date: '2026-01-01', note: ' ' }] });
+  assert.equal(r.success, false);
+});

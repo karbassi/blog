@@ -17,6 +17,9 @@ const canonical = new URL(postUrl(entry), Astro.site).href;
 const excerpt = excerptOf(entry);
 const markdownHref = `${base}/${slugOf(entry)}.md`;
 const old = yearsSince(data.date) >= OLD_POST_YEARS;
+// ADR 0013: newest change shown, older ones folded (newest first).
+const latestChange = data.changes.at(-1);
+const earlierChanges = data.changes.slice(0, -1).reverse();
 const pageTitle =
   data.title ?? (excerpt.length > 60 ? excerpt.slice(0, 60).replace(/\s+\S*$/, '') + '…' : excerpt || undefined);
 ---
@@ -24,6 +27,8 @@ const pageTitle =
 <Base title={pageTitle} description={excerpt} type="article">
   <OldPostNote slot="head" />
   <link slot="head" rel="alternate" type="text/markdown" title="Markdown" href={markdownHref} />
+  <meta slot="head" property="article:published_time" content={data.date.toISOString()} />
+  {data.updated && <meta slot="head" property="article:modified_time" content={data.updated.toISOString()} />}
   <article class={`single h-entry ${data.type}`}>
     <slot name="banner" />
     {data.title && <h1 class="p-name">{data.title}</h1>}
@@ -35,6 +40,25 @@ const pageTitle =
         <a class="p-name u-url" rel="author" href="https://karbassi.com/">Ali Karbassi</a>
       </span>
     </p>
+    {
+      latestChange && (
+        <div class="post-changes">
+          <p role="note">
+            Updated <time class="dt-updated" datetime={latestChange.date.toISOString()}>{formatDate(latestChange.date)}</time>: {latestChange.note}
+          </p>
+          {earlierChanges.length > 0 && (
+            <details>
+              <summary>Earlier changes</summary>
+              <ul role="list">
+                {earlierChanges.map((c) => (
+                  <li><time datetime={c.date.toISOString()}>{formatDate(c.date)}</time>: {c.note}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+      )
+    }
     {old && <p class="old-post" role="note">This post may be out of date.</p>}
     {
       data.type === 'link' && data.link_url && (
