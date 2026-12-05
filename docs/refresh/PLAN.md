@@ -555,4 +555,31 @@ Manual before calling it done: through the real entry point (`https://karbassi.c
 
 ## Progress
 
-_(Empty at start. The lead records each checkpoint here: date via `gdate`, commit SHA, check output, deviations, next checkpoint.)_
+_(The lead records each checkpoint here: date via `gdate`, commit SHA, check output, deviations, next checkpoint.)_
+
+Run started 2026-12-04 19:13 CST. Lead: Opus 5.5 (`claude-opus-5-5`), worktree `blog-refresh-build-72851c`, branch `claude/blog-refresh-build-72851c`.
+
+### Deviations
+
+- D1 (CP1 sequencing): T1 runs first, alone; T2–T5 start in parallel once T1 reports. Reason: T2 needs the `yaml` package, T3/T5 need `wrangler`, T4 needs the schema/config, and only T1 may edit `package.json`. Running them concurrently would force builders to touch `package.json` or block on each other.
+- D2 (T1 deps): T1 also installs `yaml` (dev, used by T2/T12 scripts) and `wait-on` (dev, R16).
+- D3 (R1 in CP1): R1's folder-style drafts (`personal/YYYY-MM-DD-slug/index.md`) are supported from CP1: T1's glob includes `**/*.{md,mdx}` (already does), and T4's `slugOf` derives the slug from the parent folder name when the file is `index.md`/`index.mdx`.
+- D4 (tooling): lead installs `lychee` via brew (R17); `actionlint` already present.
+- D5 (CP1 feed gap): `/blog/feed.xml` is in `expected-urls.txt` but the feed is built by T7 in CP2. The CP1 check passes if `check-urls` fails on exactly that one URL and nothing else; from CP2 on, all 104 must pass.
+- D6 (T1 result): Astro 7.4.14, Zod 4.6.7 (`z.url()`), wrangler 4.171.0, TypeScript 6.0.3. `astro/zod` imports fine under plain node, so `node --test` is used (no vitest). Astro writes output at the `dist/` root (no `dist/blog/` nesting), so `assets.directory` stays `./dist`. `.gitignore` replaced wholesale (old Jekyll entries dropped).
+- D7 (date formatting): content dates coerce to UTC midnight, so `formatDate` uses `timeZone: 'UTC'` to avoid showing the previous day.
+- D8 (T5 host-redirect mode): for the two `/blog/_pages/...qunit.html` paths only, `--expect-host-redirect` accepts the host 301 to the same path on the target origin followed by one more 301 (the in-site `_redirects` rule) to the extensionless QUnit URL. All other paths: exactly one 301 to the same path, which returns 200.
+- D9 (local ports): port 8787 is held by an unrelated `wrangler dev` on Ali's machine, so local checks use `--base http://localhost:8788`/`8789`. CI keeps 8787. `check-urls.mjs` with no `--base` spawns on 8787.
+- D10 (T4 extras): `posts.ts` also exports `tagSlug()` (lowercase kebab) and `excerptOf()` (description, else first plain-text paragraph, ~200 chars); `Base.astro` has an extra `head` slot, `og:site_name`, a default description, and titles as "<title> | Mind Mining Medium". `<time datetime>` is full ISO UTC.
+- D11 (T2 judgement calls): https upgrades skip fenced/indented code, inline code and wildcard userscript patterns (`http://*.facebook.com`); a host counts as https-capable if it answers over TLS with any non-5xx status (65 hosts upgraded, 36 left on http). The YouTube iframe `title` text ("Mac Tip 1: Setting two sound settings") was written by the builder. The one `http://tech.karbassi.com/` home link sits in a userscript `@namespace` line and now reads `/blog/`.
+- D12 (T3): QUnit pages render green with the existing legacy markup on `qunitjs@1.23.1` (flatten 16/16, type-detection 20/20); no `<div id="qunit">` added.
+- D13 (npm 11 install scripts): npm 11.21 skips install scripts for esbuild/workerd/fsevents unless allowed. Build and `wrangler dev` work without them locally; watch for it in CI (T13).
+- D14 (T4 validator fixes): `excerptOf` strips reference-style links and only paired emphasis markers, skips reference-definition and image-link paragraphs, and falls back to list/blockquote text; `Base.astro` treats an empty description as missing; the duplicate-slug guard runs over the unfiltered collection (drafts included).
+
+### CP1 — done
+
+- Builders: T1 Sonnet, T2 Sonnet, T3 Haiku, T4 Sonnet, T5 Haiku. T4 got two rounds of minor validator defects (excerpt markup, empty description, dup-slug guard over drafts; see D14).
+- Validators (Opus, fresh each): round 1 PASS with 2 minor defects; round 2 PASS with 2 minor defects; round 3 **ALL PASS**.
+- Evidence (round 3, port 8792): `npm ci && npm run build` exit 0 (astro check 0 errors); `check-urls` 103/104, only `/blog/feed.xml` 404 (D5); `check-drafts` leaks 0; `migrate-posts --check` "OK: 67 posts valid"; schema test 4/4. Mutations caught: AC1 slugOf regex → 37/104; AC4 superRefine off → 1 fail; AC7 `!data.draft`→`true` → 3 leaks. All 67 bodies diffed vs HEAD: only URL rewrites. 34 images byte-identical. QUnit green in Chrome (16/16, 20/20) via the legacy `_pages` URLs.
+- Lead spot check: `/blog/leopard-turn-off-bonjour-mdnsresponder/` 200 with canonical `https://karbassi.com/blog/leopard-turn-off-bonjour-mdnsresponder/`.
+- Commit: "Migrate blog from Jekyll to Astro with URL parity" (SHA recorded in the CP2 entry).

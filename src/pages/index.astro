@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PostListItem from '../components/PostListItem.astro';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = (await getPublishedPosts()).slice(0, 10);
+---
+
+<Base>
+  {posts.map((entry) => <PostListItem entry={entry} />)}
+</Base>
