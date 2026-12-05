@@ -1,0 +1,16 @@
+---
+interface Props {
+  target: string;
+}
+const { target } = Astro.props;
+---
+
+<section class="webmentions" data-target={target} aria-label="Reactions">
+  <p class="webmentions-empty">No reactions yet.</p>
+  <p class="webmentions-counts" hidden></p>
+  <ol class="webmentions-replies" hidden></ol>
+</section>
+
+<script>
+  import '../scripts/webmentions';
+</script>

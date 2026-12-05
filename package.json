@@ -1,0 +1,32 @@
+{
+  "name": "blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "wrangler dev",
+    "test": "node --test tests/schema.test.mjs",
+    "check:urls": "node scripts/check-urls.mjs",
+    "check:drafts": "node scripts/check-drafts.mjs",
+    "check:legacy": "node scripts/check-legacy.mjs",
+    "redirects": "node scripts/build-redirects.mjs",
+    "migrate": "node scripts/migrate-posts.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.171.0"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "csv-parse": "^7.0.3",
+    "turndown": "^7.2.5",
+    "wait-on": "^9.5.1",
+    "yaml": "^2.9.1"
+  }
+}

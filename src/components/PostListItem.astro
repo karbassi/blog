@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import { formatDate, postUrl, excerptOf, type Post } from '../lib/posts';
+
+interface Props {
+  entry: Post;
+  compact?: boolean;
+}
+
+const { entry, compact = false } = Astro.props;
+const { data } = entry;
+const url = postUrl(entry);
+const full = !compact && data.type !== 'article';
+const excerpt = full ? '' : excerptOf(entry);
+const Content = full ? (await render(entry)).Content : null;
+const heading = data.title ?? (compact ? excerptOf(entry, 60) : '');
+---
+
+<li class="post-list-item">
+  <article class={`post-item ${data.type}`}>
+    <p class="post-meta">
+      <span class="type-badge" data-type={data.type}>{data.type}</span>
+      <time datetime={data.date.toISOString()}>
+        {full && !data.title ? <a href={url}>{formatDate(data.date)}</a> : formatDate(data.date)}
+      </time>
+    </p>
+    {
+      heading && (
+        <h2>
+          <a href={url}>{heading}</a>
+        </h2>
+      )
+    }
+    {data.type === 'link' && data.link_url && <p class="link-url"><a href={data.link_url} rel="noopener">{data.link_url}</a></p>}
+    {Content ? <Content /> : excerpt && !(compact && !data.title) && <p>{excerpt}</p>}
+  </article>
+</li>

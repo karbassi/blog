@@ -1,0 +1,23 @@
+---
+interface Props {
+  bluesky?: string;
+  mastodon?: string;
+}
+const { bluesky, mastodon } = Astro.props;
+---
+
+<section class="discuss" aria-label="Discussion">
+  {
+    bluesky || mastodon ? (
+      <p>
+        {bluesky && <a href={bluesky} rel="noopener">Discuss on Bluesky</a>}
+        {bluesky && mastodon && ' · '}
+        {mastodon && <a href={mastodon} rel="noopener">Discuss on Mastodon</a>}
+      </p>
+    ) : (
+      <p>
+        Reply via <a href="https://bsky.app/profile/karbassi.com" rel="noopener">Bluesky</a> or <a href="https://mstdn.social/@karbassi" rel="noopener">Mastodon</a> and it'll show up here.
+      </p>
+    )
+  }
+</section>

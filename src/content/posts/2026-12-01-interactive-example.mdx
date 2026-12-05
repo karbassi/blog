@@ -1,0 +1,26 @@
+---
+title: Interactive example
+date: 2026-12-01
+type: article
+tags: [web]
+draft: true
+description: A draft fixture showing how to embed an interactive Astro component in an MDX post.
+---
+
+import Counter from '../../components/demo/Counter.astro';
+
+This post is a template for rich pages. It is a draft, so it only shows up in `npm run dev`.
+
+Each counter below is an independent instance of one component:
+
+<Counter />
+
+<Counter label="Taps" start={10} />
+
+The component is a custom element with a plain `<script>`, so no framework is needed. Import it at the top of the MDX file and use it like a tag:
+
+```mdx
+import Counter from '../../components/demo/Counter.astro';
+
+<Counter label="Taps" start={10} />
+```

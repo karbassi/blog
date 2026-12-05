@@ -1,0 +1,6 @@
+{
+  "name": "blog",
+  "compatibility_date": "2026-12-04",
+  "assets": { "directory": "./dist", "base_path": "/blog", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "karbassi.com/blog*", "zone_name": "karbassi.com" }]
+}

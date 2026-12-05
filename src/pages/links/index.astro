@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostListItem from '../../components/PostListItem.astro';
+import { getPublishedPosts } from '../../lib/posts';
+
+const posts = (await getPublishedPosts()).filter((p) => p.data.type === 'link');
+---
+
+<Base title="Links">
+  <h1>Links</h1>
+  {
+    posts.length ? (
+      <ul class="post-list">
+        {posts.map((entry) => <PostListItem entry={entry} />)}
+      </ul>
+    ) : (
+      <p class="empty-state">No links yet.</p>
+    )
+  }
+</Base>

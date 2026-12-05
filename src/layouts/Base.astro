@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+}
+
+const SITE_TITLE = 'Mind Mining Medium';
+const { title, type = 'website' } = Astro.props;
+const description = Astro.props.description || 'Notes, links and articles by Ali Karbassi.';
+const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const nav = [
+  ['Home', `${base}/`],
+  ['Archive', `${base}/archive/`],
+  ['Tags', `${base}/tags/`],
+  ['Notes', `${base}/notes/`],
+  ['Links', `${base}/links/`],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:title" content={title ?? SITE_TITLE} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={`${base}/feed.xml`} />
+    <link rel="alternate" type="application/feed+json" title={SITE_TITLE} href={`${base}/feed.json`} />
+    <link rel="webmention" href="https://webmention.io/karbassi.com/webmention" />
+    <link rel="me" href="https://bsky.app/profile/karbassi.com" />
+    <link rel="me" href="https://mstdn.social/@karbassi" />
+    {beaconToken && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beaconToken })} />
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <header role="banner">
+      <p class="site-title"><a href={`${base}/`}>{SITE_TITLE}</a></p>
+      <nav aria-label="Main">
+        <ul>
+          {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>&copy; Ali Karbassi</p>
+    </footer>
+  </body>
+</html>

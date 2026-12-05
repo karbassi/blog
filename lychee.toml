@@ -1,0 +1,6 @@
+# Shared lychee config. The CLI and lycheeverse/lychee-action both read it from the repo root.
+# Per-job flags (--offline, --root-dir, --accept, --max-concurrency, --timeout) live in .github/workflows/ci.yml.
+
+exclude = ['localhost', '127\.0\.0\.1', 'example\.com', 'web\.archive\.org']
+max_redirects = 5
+user_agent = "Mozilla/5.0 (compatible; blog-link-checker)"
