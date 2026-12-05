@@ -5,7 +5,7 @@ type: article
 tags: [web, apps]
 changes:
   - date: 2026-12-05
-    note: Pointed 3 dead links to Internet Archive copies.
+    note: "Three links now point to Internet Archive copies because the pages are gone: the sweet.fm GitHub repo, lala.com, and the lala music mover page."
 ---
 
 I just realized that I've been feeding web apps with other web apps, and all for free.

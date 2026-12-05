@@ -5,7 +5,7 @@ type: article
 tags: [web, apps]
 changes:
   - date: 2026-12-05
-    note: Pointed 2 dead links to Internet Archive copies; removed 1 dead link with no archived copy.
+    note: "The lala.com and lala music mover links now point to Internet Archive copies; lala shut down. Removed the link on \"Fireflies\" (a lala.com song page that is gone with no archived copy) and kept the title."
 ---
 
 A week ago I wrote about how I used [web apps to feed into other web apps], more specifically I talked about [lala] and it's "[lala music mover]".

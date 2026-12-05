@@ -5,7 +5,7 @@ type: article
 tags: [jquery, javascript]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy.
+    note: "The jQuery Plugin Repository link to the plugin's page now points to an Internet Archive copy; the repository was shut down."
 ---
 
 [![1]](https://www.flickr.com/photos/89943077@N00/2866119475/)

@@ -5,7 +5,7 @@ type: article
 tags: [mac, apps]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy.
+    note: "The link to Apple's iChat feature page now points to an Internet Archive copy; Apple removed the page."
 ---
 
 Being that not all locations allow all ports to be accessed through their gateway to the internet, sometimes you will run into problems in connecting to your <abbr title="Instant Messaging">IM</abbr> programs such as [iChat] or, even better, [Adium]. The following steps should work for [Pidgin].

@@ -5,7 +5,7 @@ type: article
 tags: [mac]
 changes:
   - date: 2026-12-05
-    note: Pointed 2 dead links to Internet Archive copies.
+    note: "The Homebrew link (old mxcl.github.com address) and Max Howell's site (methylblue.com) now point to Internet Archive copies; both addresses are gone."
 ---
 
 > **Update in 2010:** I would highly suggest moving away from MacPorts/Fink and to use [Homebrew] by [Max Howell].

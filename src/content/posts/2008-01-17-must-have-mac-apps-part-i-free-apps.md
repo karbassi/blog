@@ -5,7 +5,7 @@ type: article
 tags: [mac, apps]
 changes:
   - date: 2026-12-05
-    note: Pointed 11 dead links to Internet Archive copies.
+    note: "Eleven links to sites that are gone now point to Internet Archive copies: Quicksilver (blacktree.com); the TUAW, Lifehacker and YouTube Quicksilver guides (\"many other resources\"); Caffeine; the Mozilla Links \"Firefox vs. Safari\" article; Flip4Mac; iScrobbler's Last.fm group; iStrip; smcFanControl; and Colloquy."
 ---
 
 A few friends of mine have recently switched over to Mac(Macintosh). I have been using my Macbook for some time now and have grown accustom to some applications. This will be a two part article. The following will be **free** applications.

@@ -5,7 +5,7 @@ type: article
 tags: [google, javascript]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy.
+    note: "The Picasa Web Albums link now points to an Internet Archive copy; Google shut the service down."
 ---
 
 ![Google Photo to Flickr]

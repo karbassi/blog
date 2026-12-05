@@ -5,7 +5,7 @@ type: article
 tags: [humor]
 changes:
   - date: 2026-12-05
-    note: Pointed 2 dead links to Internet Archive copies.
+    note: "The 001100010010011110100001101101110011.com and ilovebender.com links now point to Internet Archive copies; both sites are gone."
 ---
 
 > **Update:** It seems that [001100010010011110100001101101110011.com] doesn't exist anymore. Also, [ilovebender.com] has been bought out by [doubletwist.com]

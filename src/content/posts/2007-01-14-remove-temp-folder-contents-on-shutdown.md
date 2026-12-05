@@ -5,7 +5,7 @@ type: article
 tags: [linux, tips]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy.
+    note: "The CodeJacked \"Delete your TEMP files on shutdown\" link now points to an Internet Archive copy; the site is gone."
 ---
 
 A few days ago Codejacked wrote an article talking about [Delete your TEMP files on shutdown] for Windows. As much as I loved the article, I have recently switched over to [Ubuntu]. Like all operating systems, GNU Linux has temporary files also. Here's how to delete them on shutdown.

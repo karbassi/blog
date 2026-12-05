@@ -14,10 +14,11 @@ Every edit to a published post adds an entry to a `changes` list in its frontmat
 ```yaml
 changes:
   - date: 2026-12-05
-    note: Replaced 3 dead links with archived copies.
+    note: The Homebrew and Max Howell links now point to Internet Archive copies; both addresses are gone.
 ```
 
-- One entry per edit session, with a short past-tense note saying what changed and why. Maintenance edits like link fixes count. Drafts and edits made before publishing do not.
+- One entry per edit session. Maintenance edits like link fixes count. Drafts and edits made before publishing do not.
+- Notes are specific: name what changed (which link, by its text or site; which sentence) and why. Not "fixed links" or "updated 3 links". A reader should be able to find the change in the post from the note alone.
 - `updated` is derived from the newest entry; don't set it by hand on posts with `changes`.
 - The schema rejects entries dated before the post, entries out of order, and empty notes.
 - The post page shows the newest entry under the date ("Updated 5 Dec 2026: …", `dt-updated`), with older entries in an "Earlier changes" fold.

@@ -5,7 +5,7 @@ type: article
 tags: [google, javascript]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy; removed 1 dead link with no archived copy.
+    note: "The \"new version\" link to the Google Docs & Spreadsheets blog announcement now points to an Internet Archive copy. Removed the \"javascript source\" link, a Google Docs script file that is gone with no archived copy, and changed \"(notice the link might change)\" to \"(the link has since gone)\"."
 ---
 
 Recently [Google Docs & Spreadsheets] released a [new version] of their wonderful application. It's a wonderful new interface and foreshadows what Google Docs is going to turn into.

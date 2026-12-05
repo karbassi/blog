@@ -5,7 +5,7 @@ type: article
 tags: [mac, bash]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy; removed 1 dead link with no archived copy.
+    note: "The Inquisitor link (inquisitorx.com) now points to an Internet Archive copy. Removed the Flickr link around the opening screenshot; the photo page is gone with no archived copy, and the image itself stays."
 ---
 
 ![1]

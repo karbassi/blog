@@ -5,7 +5,7 @@ type: article
 tags: [javascript]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy.
+    note: "The in_array link to Dustin Diaz's \"Top ten JavaScript functions\" post now points to an Internet Archive copy; the post is gone."
 ---
 
 During the journey of finding a better linear array search function in javascript, I decided to write my own. I decided to take a different approach. Here's the outcome.

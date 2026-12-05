@@ -5,7 +5,7 @@ type: article
 tags: [ruby]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy.
+    note: "The link to the primes Ruby class gist (gist.github.com/10159) now points to an Internet Archive copy; the gist is gone."
 ---
 
 ![1]

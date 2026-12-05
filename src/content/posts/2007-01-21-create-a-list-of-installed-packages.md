@@ -5,7 +5,7 @@ type: article
 tags: [linux, bash]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy.
+    note: "The link to Cynical's Ubuntu Forums thread now points to an Internet Archive copy; the thread is gone."
 ---
 
 Ever wanted to know what applications are actually installed on your system? Sure you can view the applications via the applications bar, but there are so many other applications not shown there.

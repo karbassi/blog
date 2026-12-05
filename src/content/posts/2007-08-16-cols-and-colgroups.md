@@ -5,7 +5,7 @@ type: article
 tags: [web, css]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy.
+    note: "The link to Mark J. Reed's css-discuss mailing-list post (archivist.incutio.com) now points to an Internet Archive copy; the list archive is gone."
 ---
 
 Who loves working with tables in HTML(Hypertext Markup Language) or XHTML(Extensible HyperText Markup Language)?

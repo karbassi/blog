@@ -5,7 +5,7 @@ type: article
 tags: [linux, google]
 changes:
   - date: 2026-12-05
-    note: Pointed 3 dead links to Internet Archive copies.
+    note: "Three links now point to Internet Archive copies because the pages are gone: the lukewarmtapioca \"Google Calendar and Ubuntu\" post, Bryan Clark's gnome.org homepage, and his \"Mashing Google Calendar and GNOME\" post."
 ---
 
 Britt Selvitelle writes on how to combine [Google Calendar and Ubuntu]. His post is based on [Bryan Clark's] post on [Mashing Google Calendar and GNOME][1].

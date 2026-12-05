@@ -5,7 +5,7 @@ type: article
 tags: [linux, tips]
 changes:
   - date: 2026-12-05
-    note: Pointed 1 dead link to an Internet Archive copy.
+    note: "The ubuntu-tutorials.com link to the desktop-icons tutorial now points to an Internet Archive copy; the site is gone."
 ---
 
 If you are/were a Windows user, you are used to having "My Computer", "My Documents" and/or "Recycle Bin" icons on your desktop. Well, Ubuntu can do this also. Here are 3 simple sets to do this.
