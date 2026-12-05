@@ -4,7 +4,7 @@
 //      (any post with `legacy: true` may also use "personal"), at most 3 tags per post
 //  (b) dist/tags/<tagSlug>/index.html exists for every used tag, plus tags, archive, notes, links indexes
 //  (c) each tag page links exactly the posts with that tag (/blog/<slug>/ links)
-//  (d) the archive links every published post
+//  (d) the archive and the home page each link every published post
 
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -123,10 +123,13 @@ async function main() {
   }
 
   // (d)
-  const archive = path.join(distDir, 'archive', 'index.html');
-  if (await exists(archive)) {
-    const linked = postLinks(await readFile(archive, 'utf8'));
-    for (const p of posts) if (!linked.has(p.slug)) fail(`(d) archive missing /blog/${p.slug}/`);
+  for (const [name, file] of [
+    ['archive', path.join(distDir, 'archive', 'index.html')],
+    ['home', path.join(distDir, 'index.html')],
+  ]) {
+    if (!(await exists(file))) continue;
+    const linked = postLinks(await readFile(file, 'utf8'));
+    for (const p of posts) if (!linked.has(p.slug)) fail(`(d) ${name} missing /blog/${p.slug}/`);
   }
 
   for (const f of failures) console.log(`FAIL ${f}`);
