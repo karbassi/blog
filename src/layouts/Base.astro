@@ -14,6 +14,7 @@ const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 const nav = [
   ['Home', `${base}/`],
   ['Archive', `${base}/archive/`],
@@ -21,6 +22,21 @@ const nav = [
   ['Notes', `${base}/notes/`],
   ['Links', `${base}/links/`],
 ];
+const speculationRules = JSON.stringify({
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: `${base}/*` },
+          { not: { href_matches: `${base}/*.md` } },
+          { not: { href_matches: `${base}/*.txt` } },
+          { not: { href_matches: `${base}/feed.*` } },
+        ],
+      },
+      eagerness: 'moderate',
+    },
+  ],
+});
 ---
 
 <!doctype html>
@@ -28,6 +44,7 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
@@ -47,19 +64,21 @@ const nav = [
     <slot name="head" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header role="banner">
       <p class="site-title"><a href={`${base}/`}>{SITE_TITLE}</a></p>
       <nav aria-label="Main">
         <ul>
-          {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+          {nav.map(([label, href]) => <li><a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a></li>)}
         </ul>
       </nav>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer>
       <p>&copy; Ali Karbassi</p>
     </footer>
+    <script type="speculationrules" is:inline set:html={speculationRules} />
   </body>
 </html>

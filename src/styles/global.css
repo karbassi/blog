@@ -68,6 +68,38 @@ body {
 main {
   display: block;
 }
+main:focus {
+  outline: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 0.9rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--focus);
+  border-radius: 4px;
+  font-weight: 600;
+  transform: translateY(-300%);
+}
+.skip-link:focus {
+  transform: none;
+}
 
 h1,
 h2,
@@ -141,6 +173,12 @@ hr {
   margin: 2em 0;
 }
 
+.e-content p,
+.e-content li,
+blockquote {
+  text-wrap: pretty;
+}
+
 blockquote {
   margin-inline: 0;
   padding: 0.1em 1em;
@@ -187,6 +225,10 @@ header nav ul {
 header nav a {
   display: inline-block;
   padding: 0.25rem 0;
+}
+header nav a[aria-current='page'] {
+  font-weight: 700;
+  text-decoration-thickness: 0.2em;
 }
 
 footer {
@@ -282,6 +324,7 @@ footer p {
 .link-post a::before,
 .post-item.link .link-url a::before {
   content: '\2192\00a0';
+  content: '\2192\00a0' / '';
   display: inline-block;
   text-decoration: none;
 }
@@ -400,6 +443,17 @@ table {
   overflow-x: auto;
   border-collapse: collapse;
 }
+.table-scroll {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.table-scroll > table {
+  display: table;
+}
 th,
 td {
   padding: 0.4rem 0.75rem;
@@ -423,6 +477,11 @@ pre {
   background: var(--code-bg);
   border: 1px solid var(--border);
   overflow-wrap: anywhere;
+}
+td code,
+th code {
+  overflow-wrap: normal;
+  white-space: nowrap;
 }
 pre {
   max-width: 100%;
