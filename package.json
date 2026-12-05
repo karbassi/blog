@@ -19,7 +19,7 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "wrangler": "^4.171.0"
   },
   "devDependencies": {
