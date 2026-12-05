@@ -74,3 +74,13 @@ test('blank-line runs inside fences are preserved; prose runs collapse', () => {
 test('blank-line run right before a fence collapses to one', () => {
   assert.equal(cleanBody(['A', '', '', '', '```', 'x', '```'].join('\n')), ['A', '', '```', 'x', '```'].join('\n'));
 });
+
+test('JSX props with nested braces, strings and > are stripped', () => {
+  assert.equal(cleanBody('<Note options={{ kind: "tip" }}>Inside text</Note>'), 'Inside text');
+  assert.equal(cleanBody('<Chart data={[{ a: 1 }, { b: "}" }]} cmp={(x) => x > 1} />After'), 'After');
+  assert.equal(cleanBody('a < B and <b>bold</b>'), 'a < B and <b>bold</b>');
+});
+
+test('escaped quotes inside JS expressions do not end the string early', () => {
+  assert.equal(cleanBody('<X label={"a \\" } b"} />Tail'), 'Tail');
+});

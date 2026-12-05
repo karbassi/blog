@@ -52,12 +52,62 @@ function cleanProse(lines: string[]): string {
 }
 
 // Remove JSX component tags (Capitalized names); keep any text between paired tags.
-// The attribute pattern also matches newlines, so multiline tags go too.
+// Tags may span lines; attribute values may hold quotes, nested braces and `>`.
 function stripJsx(text: string): string {
-  return text
-    .replace(/<([A-Z][\w.]*)\b(?:[^>"'{}]|"[^"]*"|'[^']*'|\{[^}]*\})*?\/>/g, '')
-    .replace(/<\/?[A-Z][\w.]*\b(?:[^>"'{}]|"[^"]*"|'[^']*'|\{[^}]*\})*>/g, '')
-    .replace(/^[ \t]+$/gm, '');
+  let out = '';
+  let i = 0;
+  while (i < text.length) {
+    const end = text[i] === '<' ? jsxTagEnd(text, i) : -1;
+    if (end > 0) {
+      i = end;
+    } else {
+      out += text[i++];
+    }
+  }
+  return out.replace(/^[ \t]+$/gm, '');
+}
+
+// Index just past the component tag starting at `s[i] === '<'`, or -1 if it isn't one.
+function jsxTagEnd(s: string, i: number): number {
+  const name = /<\/?[A-Z][\w.]*/y;
+  name.lastIndex = i;
+  if (!name.test(s)) return -1;
+  let k = name.lastIndex;
+  while (k < s.length) {
+    const c = s[k];
+    if (c === '>') return k + 1;
+    if (c === '<') return -1;
+    if (c === '"' || c === "'") k = skipString(s, k);
+    else if (c === '{') k = skipBraces(s, k);
+    else k++;
+    if (k < 0) return -1;
+  }
+  return -1;
+}
+
+// JSX attribute strings have no escapes; JS strings inside `{...}` do (js = true).
+function skipString(s: string, k: number, js = false): number {
+  const q = s[k];
+  for (let j = k + 1; j < s.length; j++) {
+    if (js && s[j] === '\\') j++;
+    else if (s[j] === q) return j + 1;
+  }
+  return -1;
+}
+
+// Skip a balanced `{...}` expression, ignoring braces inside JS strings.
+function skipBraces(s: string, k: number): number {
+  let depth = 0;
+  for (let j = k; j < s.length; j++) {
+    const c = s[j];
+    if (c === '"' || c === "'" || c === '`') {
+      const next = skipString(s, j, true);
+      if (next < 0) return -1;
+      j = next - 1;
+    } else if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) return j + 1;
+  }
+  return -1;
 }
 
 function absolutize(line: string): string {
