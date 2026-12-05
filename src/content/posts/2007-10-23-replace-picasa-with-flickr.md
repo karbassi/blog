@@ -3,6 +3,9 @@ title: Replace Picasa with Flickr
 date: 2007-10-23
 type: article
 tags: [google, javascript]
+changes:
+  - date: 2026-12-05
+    note: Pointed 1 dead link to an Internet Archive copy.
 ---
 
 ![Google Photo to Flickr]
@@ -90,6 +93,6 @@ Here's how I did it.
 [Google]: https://www.google.com
 [Yahoo]: https://www.yahoo.com
 [Flickr]: https://www.flickr.com
-[Picasa]: https://picasaweb.google.com/
+[Picasa]: https://web.archive.org/web/20060718003930/https://picasaweb.google.com/
 [Greasemonkey]: https://addons.mozilla.org/en-US/firefox/addon/748
 [https://userscripts.org/scripts/show/13244]: https://userscripts.org/scripts/show/13244

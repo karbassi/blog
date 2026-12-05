@@ -3,6 +3,9 @@ title: Must Have Free Mac Apps
 date: 2008-01-17
 type: article
 tags: [mac, apps]
+changes:
+  - date: 2026-12-05
+    note: Pointed 11 dead links to Internet Archive copies.
 ---
 
 A few friends of mine have recently switched over to Mac(Macintosh). I have been using my Macbook for some time now and have grown accustom to some applications. This will be a two part article. The following will be **free** applications.
@@ -45,28 +48,28 @@ BitTorrent has taken over the world as the best way to share media files. While 
 
 I wouldn't suggest [Trimmit] for everyone, but for a select few, this is a must have. Trimmit removes 'pointless' languages and other things from programs. I would think twice before using this on all your applications while it **may** cause problems. The developer says it is completely safe. I haven't ran into any problems myself, but take that with a grain of salt.
 
-[Quicksilver]: http://www.blacktree.com/?quicksilver
-[many]: https://www.tuaw.com/tag/Quicksilver/
-[other]: https://lifehacker.com/software/quicksilver/hack-attack-a-beginners-guide-to-quicksilver-247129.php
-[resources]: https://www.youtube.com/watch?v=EBvFUhTqKK4
+[Quicksilver]: https://web.archive.org/web/20080109192831/http://www.blacktree.com/?quicksilver
+[many]: https://web.archive.org/web/20080116091542/https://www.tuaw.com/tag/Quicksilver/
+[other]: https://web.archive.org/web/20080112011805/https://lifehacker.com/software/quicksilver/hack-attack-a-beginners-guide-to-quicksilver-247129.php
+[resources]: https://web.archive.org/web/20071021184854/https://www.youtube.com/watch?v=EBvFUhTqKK4
 [explain]: https://guides.macrumors.com/Quicksilver
 [Adium]: http://www.adiumx.com/
 [VLC]: https://www.videolan.org/vlc/
 [Growl]: http://growl.info
-[Caffeine]: http://lightheadsw.com/caffeine/
+[Caffeine]: https://web.archive.org/web/20080119202219/http://lightheadsw.com/caffeine/
 [Firefox]: https://www.firefox.com
-[Feature by feature: Firefox vs. Safari]: http://mozillalinks.org/wp/2007/06/feature-by-feature-firefox-vs-safari/
+[Feature by feature: Firefox vs. Safari]: https://web.archive.org/web/20080114012142/http://mozillalinks.org/wp/2007/06/feature-by-feature-firefox-vs-safari/
 [research]: https://www.google.com/search?q=mac+browsers
 [Flickr Uploadr]: https://www.flickr.com/tools/
-[Flip4Mac]: http://www.flip4mac.com/
+[Flip4Mac]: https://web.archive.org/web/20080127005227/http://www.flip4mac.com/
 [Chicken of the VNC]: https://sourceforge.net/projects/cotvnc/
-[iScrobbler]: https://www.last.fm/group/iScrobbler
-[iStrip]: http://www.joar.com/istrip/
+[iScrobbler]: https://web.archive.org/web/20080113060906/https://www.last.fm/group/iScrobbler
+[iStrip]: https://web.archive.org/web/20080202214942/http://www.joar.com/istrip/
 [Mozy]: https://mozy.com/?code=7HG3N1
 [Parian]: https://perian.org/
-[smcFanControl]: http://homepage.mac.com/holtmann/eidac/software/smcfancontrol2/index.html
+[smcFanControl]: https://web.archive.org/web/20080202155208/http://homepage.mac.com/holtmann/eidac/software/smcfancontrol2/index.html
 [The Unarchiver]: https://wakaba.c3.cx/s/apps/unarchiver.html
-[Colloquy]: http://colloquy.info/
+[Colloquy]: https://web.archive.org/web/20080115125954/http://colloquy.info/
 [Geotagger]: https://craig.stanton.net.nz/software/Geotagger.html
 [Transmission]: https://www.transmissionbt.com
 [Trimmit]: https://lipidity.com/software/trimmit/

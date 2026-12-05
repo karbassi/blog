@@ -3,6 +3,9 @@ title: Remove temp folder contents on shutdown
 date: 2007-01-14
 type: article
 tags: [linux, tips]
+changes:
+  - date: 2026-12-05
+    note: Pointed 1 dead link to an Internet Archive copy.
 ---
 
 A few days ago Codejacked wrote an article talking about [Delete your TEMP files on shutdown] for Windows. As much as I loved the article, I have recently switched over to [Ubuntu]. Like all operating systems, GNU Linux has temporary files also. Here's how to delete them on shutdown.
@@ -34,5 +37,5 @@ A few days ago Codejacked wrote an article talking about [Delete your TEMP files
 
 5. Save the file and you're set!
 
-[Delete your TEMP files on shutdown]: http://www.codejacked.com/delete-your-temp-files-on-shutdown/
+[Delete your TEMP files on shutdown]: https://web.archive.org/web/20070116043800/http://www.codejacked.com/delete-your-temp-files-on-shutdown/
 [Ubuntu]:https://www.ubuntu.com

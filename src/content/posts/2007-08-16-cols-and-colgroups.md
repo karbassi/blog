@@ -3,6 +3,9 @@ title: Cols and Colgroups
 date: 2007-08-16
 type: article
 tags: [web, css]
+changes:
+  - date: 2026-12-05
+    note: Pointed 1 dead link to an Internet Archive copy.
 ---
 
 Who loves working with tables in HTML(Hypertext Markup Language) or XHTML(Extensible HyperText Markup Language)?
@@ -30,4 +33,4 @@ So what now? Will HTML5 fix this? I rather not use some hack to do something tha
 [HTML 4.01 Specification]: https://www.w3.org/TR/html4
 [column groups]: https://www.w3.org/TR/html4/struct/tables.html#h-11.2.4
 [W3C's sample table]: https://www.w3.org/TR/html4/struct/tables.html#sample
-[Mark J. Reed]: http://archivist.incutio.com/viewlist/css-discuss/79793
+[Mark J. Reed]: https://web.archive.org/web/20070906203152/http://archivist.incutio.com/viewlist/css-discuss/79793

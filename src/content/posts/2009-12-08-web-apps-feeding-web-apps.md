@@ -3,6 +3,9 @@ title: Web Apps Feeding Web Apps
 date: 2009-12-08
 type: article
 tags: [web, apps]
+changes:
+  - date: 2026-12-05
+    note: Pointed 3 dead links to Internet Archive copies.
 ---
 
 I just realized that I've been feeding web apps with other web apps, and all for free.
@@ -14,7 +17,7 @@ The cycle of last.fm `>` sweet.fm `>` iTunes `>` lala `>` last.fm keeps my libra
 So after a week of using this process, I've added over two thousand songs to lala that I can listen to anywhere, anytime.
 
 [last.fm]: https://last.fm
-[sweet.fm]: https://github.com/MagicMoo/SweetFM
-[lala.com's]: http://www.lala.com
-[lala music mover]: http://www.lala.com/musicmover/uploader
+[sweet.fm]: https://web.archive.org/web/20091203130211/https://github.com/MagicMoo/SweetFM
+[lala.com's]: https://web.archive.org/web/20091209135745/http://www.lala.com
+[lala music mover]: https://web.archive.org/web/20091209140212/http://www.lala.com/musicmover/uploader
 [scrobbled]: http://www.audioscrobbler.net/

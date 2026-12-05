@@ -3,6 +3,9 @@ title: Create a list of installed packages
 date: 2007-01-21
 type: article
 tags: [linux, bash]
+changes:
+  - date: 2026-12-05
+    note: Pointed 1 dead link to an Internet Archive copy.
 ---
 
 Ever wanted to know what applications are actually installed on your system? Sure you can view the applications via the applications bar, but there are so many other applications not shown there.
@@ -26,4 +29,4 @@ sudo apt-get autoremove
 sudo apt-get autoclean
 ```
 
-[Cynical]: http://ubuntuforums.org/showthread.php?t=261366
+[Cynical]: https://web.archive.org/web/20070323025713/http://ubuntuforums.org/showthread.php?t=261366

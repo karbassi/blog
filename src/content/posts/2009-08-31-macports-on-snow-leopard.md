@@ -3,6 +3,9 @@ title: MacPorts on Snow Leopard
 date: 2009-08-31
 type: article
 tags: [mac]
+changes:
+  - date: 2026-12-05
+    note: Pointed 2 dead links to Internet Archive copies.
 ---
 
 > **Update in 2010:** I would highly suggest moving away from MacPorts/Fink and to use [Homebrew] by [Max Howell].
@@ -23,8 +26,8 @@ Follow the following steps to get it up and running:
 9. `sudo port upgrade --enforce-variants` (Did not work for me)
 10. `sudo port upgrade outdated` (Did not work for me)
 
-[Homebrew]: http://mxcl.github.com/homebrew/
-[Max Howell]: http://methylblue.com/
+[Homebrew]: https://web.archive.org/web/20100317015208/http://mxcl.github.com/homebrew/
+[Max Howell]: https://web.archive.org/web/20090830054502/http://methylblue.com/
 [their instructions]: https://trac.macports.org/post/macports-180-now-available/
 [MacPorts v1.8.0 for OS X 10.6 DMG]: http://distfiles.macports.org/MacPorts/MacPorts-1.8.0-10.6-SnowLeopard.dmg
 [XCode]: https://developer.apple.com/mac/
