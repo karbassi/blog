@@ -2,7 +2,7 @@
 title: Change default editor
 date: 2007-01-14
 type: article
-tags: []
+tags: [bash, linux]
 ---
 
 There is a quick way to change your default editor, whichever you want.

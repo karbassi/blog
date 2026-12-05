@@ -2,7 +2,7 @@
 title: Download all mp3 on a webpage
 date: 2009-09-29
 type: article
-tags: []
+tags: [bash, tips]
 ---
 
 > **Update:** Be sure to escape any urls are are using. Characters like `(`, `)`, and others need to be escaped. This can be done by putting a backslash before them. For example: `\(` `\)`

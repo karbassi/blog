@@ -2,7 +2,7 @@
 title: Uninstall Inquisitor and/or Glims
 date: 2008-10-16
 type: article
-tags: []
+tags: [mac, bash]
 ---
 
 [![1]](https://www.flickr.com/photos/87569910@N00/2530972208/)

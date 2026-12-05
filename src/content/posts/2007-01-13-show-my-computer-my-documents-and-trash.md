@@ -2,7 +2,7 @@
 title: Show My Computer, My Documents, and Trash
 date: 2007-01-13
 type: article
-tags: []
+tags: [linux, tips]
 ---
 
 If you are/were a Windows user, you are used to having "My Computer", "My Documents" and/or "Recycle Bin" icons on your desktop. Well, Ubuntu can do this also. Here are 3 simple sets to do this.

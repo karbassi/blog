@@ -2,7 +2,7 @@
 title: Cols and Colgroups
 date: 2007-08-16
 type: article
-tags: []
+tags: [web, css]
 ---
 
 Who loves working with tables in HTML(Hypertext Markup Language) or XHTML(Extensible HyperText Markup Language)?

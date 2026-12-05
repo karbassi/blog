@@ -2,7 +2,7 @@
 title: Gnome and Google Calendar
 date: 2007-01-16
 type: article
-tags: []
+tags: [linux, google]
 ---
 
 Britt Selvitelle writes on how to combine [Google Calendar and Ubuntu]. His post is based on [Bryan Clark's] post on [Mashing Google Calendar and GNOME][1].

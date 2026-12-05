@@ -2,7 +2,7 @@
 title: Apache time sensitive conditions
 date: 2013-03-25
 type: article
-tags: []
+tags: [web, tips]
 ---
 
 If you'd like to do time sensitive conditionals on Apache, the following will help you get started. This is useful if you'd like certain content to be displayed based on time.

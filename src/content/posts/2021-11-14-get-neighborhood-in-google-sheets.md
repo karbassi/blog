@@ -2,7 +2,7 @@
 title: "Google Sheets: Get Neighborhood from Address or Query"
 date: 2021-11-14
 type: article
-tags: []
+tags: [google, javascript]
 ---
 
 If you need you get the neighborhood based an address or location name, it's pretty easy using Google App Scripts and the [HERE API](https://developer.here.com/documentation). You'll need to supply your own HERE API key. They have a [freemium model](https://developer.here.com/pricing) that is pretty generious (_250k transactions per month_).

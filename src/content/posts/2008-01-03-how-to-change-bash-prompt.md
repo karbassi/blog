@@ -2,7 +2,7 @@
 title: How to change bash prompt
 date: 2008-01-03
 type: article
-tags: []
+tags: [bash, mac]
 ---
 
 Some people have asked me how I changed my bash/terminal prompt from the default prompt to what I have. It's actually a very simple process.

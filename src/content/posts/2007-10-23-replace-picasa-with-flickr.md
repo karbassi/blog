@@ -2,7 +2,7 @@
 title: Replace Picasa with Flickr
 date: 2007-10-23
 type: article
-tags: []
+tags: [google, javascript]
 ---
 
 ![Google Photo to Flickr]

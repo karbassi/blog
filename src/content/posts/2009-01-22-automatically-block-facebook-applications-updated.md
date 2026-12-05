@@ -2,7 +2,7 @@
 title: Automatically Block Facebook Applications Updated!
 date: 2009-01-22
 type: article
-tags: []
+tags: [facebook, javascript]
 ---
 
 Two years later, I decided to take a look at my old, old, OLD Greasemonkey script to see if it was still working. This is after two minor updates on Facebook and one **major** update that changed the whole design and structure.

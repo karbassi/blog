@@ -2,7 +2,7 @@
 title: Unroot and Reset the Sprint Galaxy Nexus - Mac
 date: 2012-09-29
 type: article
-tags: []
+tags: [mac, tips]
 ---
 
 > **Warning**: The following steps WILL format the device. Be sure to do a complete backup before preceeding.

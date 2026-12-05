@@ -2,7 +2,7 @@
 title: Primes in Ruby
 date: 2008-09-10
 type: article
-tags: []
+tags: [ruby]
 ---
 
 ![1]

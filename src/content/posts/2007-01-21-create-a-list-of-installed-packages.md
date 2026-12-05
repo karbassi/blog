@@ -2,7 +2,7 @@
 title: Create a list of installed packages
 date: 2007-01-21
 type: article
-tags: []
+tags: [linux, bash]
 ---
 
 Ever wanted to know what applications are actually installed on your system? Sure you can view the applications via the applications bar, but there are so many other applications not shown there.

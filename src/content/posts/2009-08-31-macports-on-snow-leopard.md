@@ -2,7 +2,7 @@
 title: MacPorts on Snow Leopard
 date: 2009-08-31
 type: article
-tags: []
+tags: [mac]
 ---
 
 > **Update in 2010:** I would highly suggest moving away from MacPorts/Fink and to use [Homebrew] by [Max Howell].

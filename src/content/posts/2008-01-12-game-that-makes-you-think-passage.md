@@ -2,7 +2,7 @@
 title: "Game that makes you think: Passage"
 date: 2008-01-12
 type: article
-tags: []
+tags: [apps]
 ---
 
 [![Passage Screenshot][1]](https://hcsoftware.sourceforge.net/passage/)

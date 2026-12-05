@@ -2,7 +2,7 @@
 title: Pure JavaScript Flatten Array
 date: 2009-12-17
 type: article
-tags: []
+tags: [javascript]
 ---
 
 > **Update:** [Paul Irish] thought it would be grand to point out that my test case here isn’t the best. It’s good to note that the following functions work for all values in your array. I would suggest checking out the [QUnit testing page] to see other examples.

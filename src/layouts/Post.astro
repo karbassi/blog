@@ -1,6 +1,9 @@
 ---
 import Base from './Base.astro';
-import { formatDate, excerptOf, tagSlug, type Post } from '../lib/posts';
+import OldPostBanner from '../components/OldPostBanner.astro';
+import Discuss from '../components/Discuss.astro';
+import Webmentions from '../components/Webmentions.astro';
+import { formatDate, excerptOf, isOld, postUrl, tagSlug, type Post } from '../lib/posts';
 
 interface Props {
   entry: Post;
@@ -9,13 +12,26 @@ interface Props {
 const { entry } = Astro.props;
 const { data } = entry;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const canonical = new URL(postUrl(entry), Astro.site).href;
+const old = isOld(entry);
+const excerpt = excerptOf(entry);
+const pageTitle =
+  data.title ?? (excerpt.length > 60 ? excerpt.slice(0, 60).replace(/\s+\S*$/, '') + '…' : excerpt || undefined);
 ---
 
-<Base title={data.title} description={excerptOf(entry)} type="article">
-  <article class={`single ${data.type}`}>
+<Base title={pageTitle} description={excerpt} type="article">
+  <article class={`single h-entry ${data.type}`}>
+    {old && <OldPostBanner year={data.date.getUTCFullYear()} />}
     <slot name="banner" />
-    {data.title && <h1>{data.title}</h1>}
-    <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+    {data.title && <h1 class="p-name">{data.title}</h1>}
+    <p class="post-meta">
+      <a class="u-url" href={canonical}>
+        <time class="dt-published" datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+      </a>
+      <span class="p-author h-card" hidden>
+        <a class="p-name u-url" rel="author" href="https://karbassi.com/">Ali Karbassi</a>
+      </span>
+    </p>
     {
       data.type === 'link' && data.link_url && (
         <p class="link-post">
@@ -23,7 +39,9 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
         </p>
       )
     }
-    <slot />
+    <div class="e-content">
+      <slot />
+    </div>
     {
       data.tags.length > 0 && (
         <ul class="tag-list">
@@ -33,6 +51,9 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
         </ul>
       )
     }
-    <slot name="webmentions" />
+    <Discuss bluesky={data.bluesky} mastodon={data.mastodon} />
+    <slot name="webmentions">
+      <Webmentions target={canonical} />
+    </slot>
   </article>
 </Base>

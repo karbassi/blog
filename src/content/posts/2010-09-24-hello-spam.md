@@ -2,7 +2,7 @@
 title: "'Hello' spam clogging mailboxes"
 date: 2010-09-24
 type: article
-tags: []
+tags: [web]
 ---
 
 A new influx of spam is making its way around the internet in the form of a very simple "Hello" email and an attachment. Mainly they consist the subject "Hello" and an attachment. The attachment is just an HTML file with some 'encrypted' code in there. The file itself doesn't contain any viruses.

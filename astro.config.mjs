@@ -9,6 +9,10 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [mdx(), sitemap()],
 
-  // --- markdown: owned by T6 (Shiki dual themes); leave empty until then ---
-  markdown: {},
+  markdown: {
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: false,
+    },
+  },
 });

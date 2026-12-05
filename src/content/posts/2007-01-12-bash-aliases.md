@@ -2,7 +2,7 @@
 title: Bash Aliases
 date: 2007-01-12
 type: article
-tags: []
+tags: [bash, linux]
 ---
 
 Alias is a command that enables a replacement of a word with another string. It's mainly used for abbreviating a system command, or for adding default arguments to a command which one regularly uses.

@@ -2,7 +2,7 @@
 title: View and Change bash history
 date: 2007-01-14
 type: article
-tags: []
+tags: [bash, linux]
 ---
 
 Always wanted to know what you have been doing via bash? Did you know bash keeps a history of that? Here is a quick way to check it and an easy way to change the history limit.

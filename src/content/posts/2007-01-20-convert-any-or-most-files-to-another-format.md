@@ -2,7 +2,7 @@
 title: Convert any (or most) files to another format
 date: 2007-01-20
 type: article
-tags: []
+tags: [web, tips]
 ---
 
 So, I was stuck with an OpenOffice text document (`.odt`) and the place were I was at didn't have OpenOffice. They were using a Microsoft Office version (2000/XP I believe). What was I to do? A presentation due and I had no way of accessing my files.

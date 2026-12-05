@@ -2,7 +2,7 @@
 title: How To FULLY Disable Spotlight in Leopard
 date: 2009-05-12
 type: article
-tags: []
+tags: [mac, bash]
 ---
 
 **Warning:** This is changing system settings that may or may not be attached to other tools. After an extensive search on the internet, one of these tools affected by the following steps is [TimeMachine] / [TimeCapsule]. If you are using them, I would **not** follow these steps. Rule of thumb: if you think it will mess up your system and you don't want to worry about that, don't do it.

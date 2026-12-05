@@ -2,7 +2,8 @@
 title: Solution to The Spanner's "A bit of fun" challenge
 date: 2007-10-25
 type: article
-tags: []
+tags: [javascript]
+description: "My JavaScript solution to a decoding challenge posted by Gareth Heyes of The Spanner."
 ---
 
 A while back, [The Spanner]'s very own Gareth Heyes posted a [decent challenge]. As I stated in [a previous posting] I took on the challenge. It didn't take as long as I thought it would, but it was still challenging. I've waited a while before posting the actual code I used; that way people can figure it out themselves without any spoilers. That being said, it's about time I posted how I did it. Remember, my code might, and probably is, different than what you may have used.

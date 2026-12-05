@@ -2,7 +2,7 @@
 title: "How To: Find the size of a directory"
 date: 2009-05-28
 type: article
-tags: []
+tags: [bash, tips]
 ---
 
 Sometimes it's very useful to know how much content is in a directory without opening a GUI interface.

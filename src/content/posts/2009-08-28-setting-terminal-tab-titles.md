@@ -2,7 +2,7 @@
 title: Setting terminal tab titles
 date: 2009-08-28
 type: article
-tags: []
+tags: [mac, bash]
 ---
 
 I've always hated the fact that I would have 5-10 tabs open in Terminal, and they would all say `bash`.

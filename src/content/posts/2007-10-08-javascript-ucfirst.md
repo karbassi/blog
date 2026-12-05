@@ -2,7 +2,7 @@
 title: "Javascript: ucfirst"
 date: 2007-10-08
 type: article
-tags: []
+tags: [javascript]
 ---
 
 In [PHP] there is [ucfirst] whose purpose is to uppercase the first letter of the string. While working in Javascript I ran into a problem where I wanted to do this. I searched high and low and couldn't find a native function that would do this. So, I ended up writing my own.

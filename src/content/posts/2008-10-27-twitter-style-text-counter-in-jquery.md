@@ -2,7 +2,7 @@
 title: Twitter style text counter in jQuery
 date: 2008-10-27
 type: article
-tags: []
+tags: [jquery, javascript]
 ---
 
 [![1]](https://www.flickr.com/photos/89943077@N00/2866119475/)

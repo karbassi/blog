@@ -2,7 +2,7 @@
 title: Safari 3.1 and Pith Helmet
 date: 2008-03-19
 type: article
-tags: []
+tags: [mac, tips]
 ---
 
 Recently Apple updated their browser Safari to version 3.1. It does boast new features that us web developers love, but it also crashes some hacks we also love. Note that I’m not calling them "plug-ins". Read the [reasoning behind this].

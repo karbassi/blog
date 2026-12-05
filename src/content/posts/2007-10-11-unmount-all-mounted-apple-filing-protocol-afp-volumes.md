@@ -2,7 +2,7 @@
 title: Unmount all mounted Apple Filing Protocol (AFP) volumes
 date: 2007-10-11
 type: article
-tags: []
+tags: [mac, bash]
 ---
 
 I travel from location to location, jumping from one wireless access point to another. While I love my mac, but I've always hated that it stalls whenever I reconnect to a wireless network because I didn't unmount my <abbr title="Apple Filing Protocol">AFP</abbr>s before disconnecting. The operating system would give me the [spinner of death] for a few minutes before it stopped.

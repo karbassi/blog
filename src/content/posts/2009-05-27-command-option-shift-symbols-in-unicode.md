@@ -2,7 +2,7 @@
 title: Command, Option, & Shift Symbols in Unicode
 date: 2009-05-27
 type: article
-tags: []
+tags: [mac, web]
 ---
 
 > **Update:** Ratty in the comment noted that &\#x238B; is actually the ESC key button not the power button.

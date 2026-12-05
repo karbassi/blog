@@ -2,7 +2,7 @@
 title: "Mac Tip #1: Setting Two Sound Settings"
 date: 2007-07-11
 type: article
-tags: []
+tags: [mac, tips]
 ---
 
 Mac Tip #1: A very simple how to on how to set two different sound settings.

@@ -2,7 +2,7 @@
 title: "Leopard: Turn off Bonjour (mDNSResponder)"
 date: 2007-11-06
 type: article
-tags: []
+tags: [mac, bash]
 ---
 
 > **Update**: [jaqkar] noted in the comments that this does not work in Snow Leopard and because of good reason. As stated in the Apple Support Document [Mac OS X v10.6: Disabling mDNSResponder will disable DNS], "Mac OS X v10.6 uses the mDNSResponder process for unicast DNS (Domain Name System) functions, as well as Bonjour functions. Disabling the mDNSResponder process will also disable unicast DNS resolution, and without unicast DNS resolution, Mac OS X v10.6 cannot resolve hostnames such as www.apple.com." On Apple's Support site, there are instructions to disable Bonjour if need be.

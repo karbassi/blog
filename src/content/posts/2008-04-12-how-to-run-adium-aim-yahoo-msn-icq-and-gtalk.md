@@ -2,7 +2,7 @@
 title: How to run Adium (AIM, Yahoo, MSN, ICQ, and  GTalk) behind a firewall
 date: 2008-04-12
 type: article
-tags: []
+tags: [mac, apps]
 ---
 
 Being that not all locations allow all ports to be accessed through their gateway to the internet, sometimes you will run into problems in connecting to your <abbr title="Instant Messaging">IM</abbr> programs such as [iChat] or, even better, [Adium]. The following steps should work for [Pidgin].

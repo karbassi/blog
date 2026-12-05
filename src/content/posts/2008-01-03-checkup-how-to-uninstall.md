@@ -2,7 +2,7 @@
 title: CheckUp - How to uninstall
 date: 2008-01-03
 type: article
-tags: []
+tags: [mac, bash]
 ---
 
 I love installing, previewing, reviewing, alpha-, beta-, gamma- testing applications. This includes applications that might not work, might cause problems for me later on, or just plain suck. I have run into many of these programs/applications before. The last problem I want to deal with is not being able to **fully** remove it.

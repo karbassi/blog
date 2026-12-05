@@ -1,0 +1,25 @@
+---
+interface Props {
+  label?: string;
+  start?: number;
+}
+const { label = 'Clicks', start = 0 } = Astro.props;
+---
+
+<demo-counter data-count={start}>
+  <button type="button" data-inc>{label}: <output data-out>{start}</output></button>
+</demo-counter>
+
+<script>
+  class DemoCounter extends HTMLElement {
+    connectedCallback() {
+      let count = Number(this.dataset.count ?? 0);
+      const out = this.querySelector('[data-out]');
+      this.querySelector('[data-inc]')?.addEventListener('click', () => {
+        count += 1;
+        if (out) out.textContent = String(count);
+      });
+    }
+  }
+  if (!customElements.get('demo-counter')) customElements.define('demo-counter', DemoCounter);
+</script>

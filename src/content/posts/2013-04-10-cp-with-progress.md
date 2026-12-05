@@ -2,7 +2,7 @@
 title: Copy (cp) with progress bar
 date: 2013-04-10
 type: article
-tags: []
+tags: [bash, tips]
 ---
 
 Many times you'd like to see the progress of a copy but sadly `cp` doesn't have that feature.

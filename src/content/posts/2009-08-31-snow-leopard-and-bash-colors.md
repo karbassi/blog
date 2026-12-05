@@ -2,7 +2,7 @@
 title: Snow Leopard and Bash Colors
 date: 2009-08-31
 type: article
-tags: []
+tags: [mac, bash]
 ---
 
 One little problem people—including myself—have been running into is bash color codes. Many `.bashrc` files have the following (or similar):

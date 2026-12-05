@@ -2,7 +2,7 @@
 title: Better array search
 date: 2009-07-21
 type: article
-tags: []
+tags: [javascript]
 ---
 
 During the journey of finding a better linear array search function in javascript, I decided to write my own. I decided to take a different approach. Here's the outcome.

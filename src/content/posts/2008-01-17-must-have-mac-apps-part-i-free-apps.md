@@ -2,7 +2,7 @@
 title: Must Have Free Mac Apps
 date: 2008-01-17
 type: article
-tags: []
+tags: [mac, apps]
 ---
 
 A few friends of mine have recently switched over to Mac(Macintosh). I have been using my Macbook for some time now and have grown accustom to some applications. This will be a two part article. The following will be **free** applications.

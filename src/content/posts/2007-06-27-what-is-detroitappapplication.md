@@ -2,7 +2,7 @@
 title: What is detroit.app.Application?
 date: 2007-06-27
 type: article
-tags: []
+tags: [google, javascript]
 ---
 
 Recently [Google Docs & Spreadsheets] released a [new version] of their wonderful application. It's a wonderful new interface and foreshadows what Google Docs is going to turn into.

@@ -2,7 +2,8 @@
 title: Object Type in Javascript
 date: 2009-12-18
 type: article
-tags: []
+tags: [javascript]
+description: "A JavaScript helper that returns the true type of any value."
 ---
 
 Someone noted the interesting line that I use to find the object type.

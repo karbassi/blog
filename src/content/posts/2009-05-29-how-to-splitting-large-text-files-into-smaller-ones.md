@@ -2,7 +2,7 @@
 title: "How To: Splitting large text files into smaller ones"
 date: 2009-05-29
 type: article
-tags: []
+tags: [bash, tips]
 ---
 
 Let's say you have a **huge** text file with couple million lines. Now you want to split it up into 100, 200, or 300 line files. Bash makes it pretty easy with `split`.

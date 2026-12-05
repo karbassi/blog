@@ -2,7 +2,7 @@
 title: Web Apps Feeding Web Apps
 date: 2009-12-08
 type: article
-tags: []
+tags: [web, apps]
 ---
 
 I just realized that I've been feeding web apps with other web apps, and all for free.

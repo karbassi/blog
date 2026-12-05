@@ -2,7 +2,7 @@
 title: Build tmux on CentOS 7
 date: 2019-05-29
 type: article
-tags: []
+tags: [linux, bash]
 ---
 
 If you need to install tmux 2.8 or tmux 2.9 on CentOS 7, here's the quick way to get it installed.

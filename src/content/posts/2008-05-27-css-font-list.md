@@ -2,7 +2,7 @@
 title: CSS Font List
 date: 2008-05-27
 type: article
-tags: []
+tags: [css, web]
 ---
 
 While designing a simple website for a friend, I noticed that I knew nothing about the different font families I could use. While I have tons of fonts on my computer, I can't use those on the web.

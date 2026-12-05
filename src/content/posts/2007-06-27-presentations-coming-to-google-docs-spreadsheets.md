@@ -2,7 +2,7 @@
 title: Presentations coming to Google Docs & Spreadsheets.
 date: 2007-06-27
 type: article
-tags: []
+tags: [google, web]
 ---
 
 Taking a snoop into the new ([mentioned everywhere]) Google Doc & Spreadsheets javascript, I found an the icon for Presentation. Presentation is basically Keynote on Mac or Powerpoint on Windows.

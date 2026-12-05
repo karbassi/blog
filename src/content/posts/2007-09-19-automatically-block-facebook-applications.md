@@ -2,7 +2,7 @@
 title: Automatically Block Facebook Applications
 date: 2007-09-19
 type: article
-tags: []
+tags: [facebook, javascript]
 ---
 
 ![Facebook Blocked Applications Header]

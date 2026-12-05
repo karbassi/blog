@@ -2,7 +2,7 @@
 title: lala extremely flawed
 date: 2009-12-12
 type: article
-tags: []
+tags: [web, apps]
 ---
 
 A week ago I wrote about how I used [web apps to feed into other web apps], more specifically I talked about [lala] and it's "[lala music mover]".

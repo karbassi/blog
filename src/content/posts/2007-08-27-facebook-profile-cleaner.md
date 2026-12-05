@@ -2,7 +2,7 @@
 title: Facebook Profile Cleaner
 date: 2007-08-27
 type: article
-tags: []
+tags: [facebook, javascript]
 ---
 
 I use [Facebook] the way you should; for keeping track of my friends, their information, planning events, discussing things, etc. I don't believe that Facebook should be another [MySpace] (a popularity contest).
