@@ -3,6 +3,9 @@ title: Primes in Ruby
 date: 2008-09-10
 type: article
 tags: [ruby]
+changes:
+  - date: 2026-12-05
+    note: "The link to the primes Ruby class gist (gist.github.com/10159) now points to an Internet Archive copy; the gist is gone."
 ---
 
 ![1]
@@ -68,4 +71,4 @@ puts p.primes
 I know this isn't perfect, but it was a fun 20 minute side project. If you want to improve on it, just head over to my [gist].
 
 [1]: /blog/assets/img/posts/2008-09-10/discrete.jpg "26/366 Discrete Mathematical Structures"
-[gist]: https://gist.github.com/10159 "Ruby class to return primes"
+[gist]: https://web.archive.org/web/20080919225518/https://gist.github.com/10159 "Ruby class to return primes"

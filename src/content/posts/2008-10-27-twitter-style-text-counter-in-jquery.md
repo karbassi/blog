@@ -3,6 +3,9 @@ title: Twitter style text counter in jQuery
 date: 2008-10-27
 type: article
 tags: [jquery, javascript]
+changes:
+  - date: 2026-12-05
+    note: "The jQuery Plugin Repository link to the plugin's page now points to an Internet Archive copy; the repository was shut down."
 ---
 
 [![1]](https://www.flickr.com/photos/89943077@N00/2866119475/)
@@ -97,4 +100,4 @@ jQuery.fn.twitterCounter = function(options) {
 
 
 [1]: /blog/assets/img/posts/2008-10-27/punch.jpg "Punch Chart on Rapha&euml;l"
-[jQuery Plugin Repository]: https://plugins.jquery.com/project/twittercounter
+[jQuery Plugin Repository]: https://web.archive.org/web/20081029220852/https://plugins.jquery.com/project/twittercounter

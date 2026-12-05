@@ -18,3 +18,4 @@ Format: one file per decision, `NNNN-short-title.md`, with Status, Date, Context
 | [0010](0010-cross-document-view-transitions.md) | Cross-document view transitions in CSS | Accepted |
 | [0011](0011-accessibility-baseline.md) | Accessibility baseline | Accepted |
 | [0012](0012-quality-gates.md) | Quality gates: Lighthouse and Playwright visual check | Accepted |
+| [0013](0013-post-change-log.md) | Post change log: `changes` list in frontmatter | Accepted |

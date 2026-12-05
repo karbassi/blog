@@ -3,9 +3,12 @@ title: Uninstall Inquisitor and/or Glims
 date: 2008-10-16
 type: article
 tags: [mac, bash]
+changes:
+  - date: 2026-12-05
+    note: "The Inquisitor link (inquisitorx.com) now points to an Internet Archive copy. Removed the Flickr link around the opening screenshot; the photo page is gone with no archived copy, and the image itself stays."
 ---
 
-[![1]](https://www.flickr.com/photos/87569910@N00/2530972208/)
+![1]
 
 Recently I've giving [Glims] a try. Even though it **tries** to combine what Inquisitor and Saft both do into one single free application, I was very disappointed in the ease of use and look.
 
@@ -28,5 +31,5 @@ That should take care of everything, leaving my computer nice and clean.
 
 [1]: /blog/assets/img/posts/2008-10-16/schoschie.jpg "Schoschie vs. Apple"
 [Glims]: https://www.machangout.com/
-[Inquisitor]: http://www.inquisitorx.com/safari/
+[Inquisitor]: https://web.archive.org/web/20080516031026/http://www.inquisitorx.com/safari/
 [Webkit]: https://www.webkit.org

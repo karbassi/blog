@@ -172,6 +172,7 @@ export interface MdPost {
   url: string;
   date: Date;
   updated?: Date;
+  changes?: { date: Date; note: string }[];
   type: string;
   linkUrl?: string;
   tags: string[];
@@ -187,7 +188,10 @@ export function postMarkdown(p: MdPost): string {
   if (p.type === 'link' && p.linkUrl) meta.push(`Link: ${p.linkUrl}`);
   if (p.tags.length) meta.push(`Tags: ${p.tags.join(', ')}`);
   const body = cleanBody(p.body);
-  return `# ${p.title}\n\n${meta.join('  \n')}\n\n${body}\n`;
+  const changes = p.changes?.length
+    ? `\n\n## Changes\n\n${p.changes.map((c) => `- ${isoDay(c.date)}: ${c.note}`).join('\n')}`
+    : '';
+  return `# ${p.title}\n\n${meta.join('  \n')}\n\n${body}${changes}\n`;
 }
 
 export function mdUrl(slug: string): string {

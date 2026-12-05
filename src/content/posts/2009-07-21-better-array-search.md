@@ -3,6 +3,9 @@ title: Better array search
 date: 2009-07-21
 type: article
 tags: [javascript]
+changes:
+  - date: 2026-12-05
+    note: "The in_array link to Dustin Diaz's \"Top ten JavaScript functions\" post now points to an Internet Archive copy; the post is gone."
 ---
 
 During the journey of finding a better linear array search function in javascript, I decided to write my own. I decided to take a different approach. Here's the outcome.
@@ -38,4 +41,4 @@ The only downside with my function is that it becomes much slower after the arra
 
 Test it out on your own and come back with results.
 
-[in_array]: http://www.dustindiaz.com/top-ten-javascript/
+[in_array]: https://web.archive.org/web/20090503154554/http://www.dustindiaz.com/top-ten-javascript/

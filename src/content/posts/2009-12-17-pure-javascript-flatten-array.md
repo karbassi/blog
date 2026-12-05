@@ -3,6 +3,9 @@ title: Pure JavaScript Flatten Array
 date: 2009-12-17
 type: article
 tags: [javascript]
+changes:
+  - date: 2026-12-05
+    note: "The _.flatten link to the old Underscore docs (documentcloud.github.com) now points to an Internet Archive copy; the address is gone."
 ---
 
 > **Update:** [Paul Irish] thought it would be grand to point out that my test case here isn’t the best. It’s good to note that the following functions work for all values in your array. I would suggest checking out the [QUnit testing page] to see other examples.
@@ -58,6 +61,6 @@ var value = given.flatten();
 
 [Paul Irish]: https://aurgasm.us/press/globe/BostonGlobe_Aurgasm_2005.07.31_pg1.jpg
 [QUnit testing page]: /blog/posts/2009-12-17/flatten-qunit
-[_.flatten]: http://documentcloud.github.com/underscore/#flatten
+[_.flatten]: https://web.archive.org/web/20091219071712/http://documentcloud.github.com/underscore/#flatten
 [.flatten]: http://www.prototypejs.org/api/array/flatten
 [reduce]: https://developer.mozilla.org/En/Core_JavaScript_1.5_Reference/Objects/Array/Reduce#Example.3a_Flatten_an_array_of_arrays

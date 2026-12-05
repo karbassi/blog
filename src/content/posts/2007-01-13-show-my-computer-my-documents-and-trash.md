@@ -3,6 +3,9 @@ title: Show My Computer, My Documents, and Trash
 date: 2007-01-13
 type: article
 tags: [linux, tips]
+changes:
+  - date: 2026-12-05
+    note: "The ubuntu-tutorials.com link to the desktop-icons tutorial now points to an Internet Archive copy; the site is gone."
 ---
 
 If you are/were a Windows user, you are used to having "My Computer", "My Documents" and/or "Recycle Bin" icons on your desktop. Well, Ubuntu can do this also. Here are 3 simple sets to do this.
@@ -13,4 +16,4 @@ If you are/were a Windows user, you are used to having "My Computer", "My Docume
 
 Source: [ubuntu-tutorials.com]
 
-[ubuntu-tutorials.com]: http://ubuntu-tutorials.com/2006/12/07/how-to-include-my-computer-or-my-documents-icon-your-desktop-ubuntu-510-6061-610/
+[ubuntu-tutorials.com]: https://web.archive.org/web/20070216142942/http://ubuntu-tutorials.com/2006/12/07/how-to-include-my-computer-or-my-documents-icon-your-desktop-ubuntu-510-6061-610/

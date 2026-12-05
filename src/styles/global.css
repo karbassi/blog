@@ -371,6 +371,27 @@ footer p {
   color: var(--muted);
 }
 
+/* Change log on edited posts (ADR 0013) */
+.post-changes {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.875em;
+  color: var(--muted);
+}
+.post-changes p {
+  margin: 0;
+}
+.post-changes time {
+  font-size: inherit;
+}
+.post-changes summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.post-changes ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25em;
+}
+
 /* Static line on posts 5+ years old (rendered at build time, so nothing shifts) */
 .old-post {
   display: inline-block;
