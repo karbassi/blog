@@ -339,6 +339,13 @@ footer p {
   color: var(--accent-fg);
 }
 
+/* Link to the post's plain-Markdown copy */
+.post-source {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.875em;
+}
+
 /* Discussion and webmentions */
 .discuss,
 .webmentions {
