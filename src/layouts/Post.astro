@@ -3,7 +3,7 @@ import Base from './Base.astro';
 import OldPostBanner from '../components/OldPostBanner.astro';
 import Discuss from '../components/Discuss.astro';
 import Webmentions from '../components/Webmentions.astro';
-import { formatDate, excerptOf, isOld, postUrl, tagSlug, type Post } from '../lib/posts';
+import { formatDate, excerptOf, postUrl, tagSlug, type Post } from '../lib/posts';
 
 interface Props {
   entry: Post;
@@ -13,7 +13,6 @@ const { entry } = Astro.props;
 const { data } = entry;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const canonical = new URL(postUrl(entry), Astro.site).href;
-const old = isOld(entry);
 const excerpt = excerptOf(entry);
 const pageTitle =
   data.title ?? (excerpt.length > 60 ? excerpt.slice(0, 60).replace(/\s+\S*$/, '') + '…' : excerpt || undefined);
@@ -21,7 +20,7 @@ const pageTitle =
 
 <Base title={pageTitle} description={excerpt} type="article">
   <article class={`single h-entry ${data.type}`}>
-    <OldPostBanner date={data.date} old={old} />
+    <OldPostBanner date={data.date} />
     <slot name="banner" />
     {data.title && <h1 class="p-name">{data.title}</h1>}
     <p class="post-meta">

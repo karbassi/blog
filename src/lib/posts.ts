@@ -30,12 +30,6 @@ export function postUrl(entry: Post): string {
   return `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/${slugOf(entry)}/`;
 }
 
-export function isOld(entry: Post, now: Date = new Date()): boolean {
-  const cutoff = new Date(now);
-  cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 5);
-  return entry.data.date < cutoff;
-}
-
 export function formatDate(d: Date): string {
   return d.toLocaleDateString('en-US', {
     month: 'long',
