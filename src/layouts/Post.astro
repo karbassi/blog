@@ -1,6 +1,6 @@
 ---
 import Base from './Base.astro';
-import OldPostBanner from '../components/OldPostBanner.astro';
+import OldPostNote from '../components/OldPostNote.astro';
 import Discuss from '../components/Discuss.astro';
 import Webmentions from '../components/Webmentions.astro';
 import { formatDate, excerptOf, postUrl, tagSlug, type Post } from '../lib/posts';
@@ -19,8 +19,8 @@ const pageTitle =
 ---
 
 <Base title={pageTitle} description={excerpt} type="article">
+  <OldPostNote slot="head" />
   <article class={`single h-entry ${data.type}`}>
-    <OldPostBanner date={data.date} />
     <slot name="banner" />
     {data.title && <h1 class="p-name">{data.title}</h1>}
     <p class="post-meta">

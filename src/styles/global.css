@@ -322,12 +322,21 @@ footer p {
   text-decoration: underline;
 }
 
-/* Old-post banner */
-.old-post-banner {
-  margin: 0 0 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--accent-fg);
-  border-radius: 6px;
+/* Old-post note (added to .post-meta by public/old-post.js) */
+.post-meta:has(.old-post) {
+  flex-wrap: nowrap; /* the note never adds a line, so it can't shift the page */
+}
+.post-meta:has(.old-post) > :not(.old-post) {
+  flex-shrink: 0;
+}
+.old-post {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.875em;
+  padding: 0 0.4em;
+  border-radius: 4px;
   background: var(--accent-bg);
   color: var(--accent-fg);
 }

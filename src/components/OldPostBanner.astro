@@ -1,9 +1,0 @@
----
-interface Props {
-  date: Date;
-}
-const { date } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
----
-
-<script is:inline src={`${base}/old-post.js`} data-date={date.toISOString()}></script>
