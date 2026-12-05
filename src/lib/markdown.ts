@@ -14,6 +14,11 @@ const FENCE_CLOSE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/;
 // Strip MDX-only syntax and make root-relative URLs absolute. Fenced code blocks are left untouched.
 export function cleanBody(body: string): string {
   const out: string[] = [];
+  let prose: string[] = [];
+  const flush = () => {
+    if (prose.length) out.push(cleanProse(prose));
+    prose = [];
+  };
   let fence: string | null = null;
   for (const line of body.replace(/\r\n/g, '\n').split('\n')) {
     if (fence) {
@@ -24,26 +29,33 @@ export function cleanBody(body: string): string {
     }
     const o = FENCE_OPEN.exec(line);
     if (o) {
+      flush();
       fence = o[1];
       out.push(line);
       continue;
     }
-    // MDX ESM: import/export statements at the start of a line.
-    if (/^(import|export)\s.+/.test(line)) continue;
-    out.push(absolutize(stripJsx(line)));
+    prose.push(line);
   }
+  flush();
   return out
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
 
+// A run of non-fenced lines: drop MDX ESM lines, strip JSX tags (which may span lines), absolutize URLs.
+function cleanProse(lines: string[]): string {
+  const text = lines.filter((l) => !/^(import|export)\s.+/.test(l)).join('\n');
+  return stripJsx(text).split('\n').map(absolutize).join('\n');
+}
+
 // Remove JSX component tags (Capitalized names); keep any text between paired tags.
-function stripJsx(line: string): string {
-  return line
+// The attribute pattern also matches newlines, so multiline tags go too.
+function stripJsx(text: string): string {
+  return text
     .replace(/<([A-Z][\w.]*)\b(?:[^>"'{}]|"[^"]*"|'[^']*'|\{[^}]*\})*?\/>/g, '')
     .replace(/<\/?[A-Z][\w.]*\b(?:[^>"'{}]|"[^"]*"|'[^']*'|\{[^}]*\})*>/g, '')
-    .replace(/^\s+$/, '');
+    .replace(/^[ \t]+$/gm, '');
 }
 
 function absolutize(line: string): string {

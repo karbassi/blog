@@ -60,3 +60,8 @@ test('fences: longer opening run is only closed by a run at least as long with n
   const tilde = ['~~~', '```', 'import A from "a";', '~~~'].join('\n');
   assert.equal(cleanBody(tilde), tilde);
 });
+
+test('multiline JSX tags are stripped; text between paired tags kept', () => {
+  const body = ['Before', '', '<Counter', '  label="Taps"', '  start={10}', '/>', '', '<Note', '  kind="tip"', '>', 'Inside text', '</Note>', '', 'After'].join('\n');
+  assert.equal(cleanBody(body), ['Before', '', 'Inside text', '', 'After'].join('\n'));
+});
