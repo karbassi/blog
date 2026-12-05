@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'claude/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rebuild native install scripts
+        run: npm rebuild workerd esbuild
+
+      - name: Build (astro check + astro build)
+        run: npm run build
+
+      - name: Schema tests
+        run: node --test tests/schema.test.mjs
+
+      - name: Draft leak check
+        run: node scripts/check-drafts.mjs
+
+      - name: Feed check
+        run: node scripts/check-feeds.mjs
+
+      - name: Taxonomy check
+        run: node scripts/check-taxonomy.mjs
+
+      - name: Banner check
+        run: node scripts/check-banner.mjs
+
+      - name: IndieWeb check (no beacon without token)
+        run: node scripts/check-indieweb.mjs --expect-no-beacon
+
+      - name: Personal drafts check
+        run: node scripts/check-personal.mjs
+
+      - name: Redirects are up to date
+        run: node scripts/build-redirects.mjs --check
+
+      - name: Legacy redirect dry run
+        run: node scripts/check-legacy.mjs --dry
+
+      - name: URL parity against wrangler dev
+        run: |
+          npx wrangler dev --port 8787 > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/wrangler.pid"
+          trap 'status=$?; kill "$(cat "$RUNNER_TEMP/wrangler.pid")" 2>/dev/null || true; if [ "$status" -ne 0 ]; then cat "$RUNNER_TEMP/wrangler.log"; fi' EXIT
+          npx wait-on -t 90000 http-get://localhost:8787/blog/
+          node scripts/check-urls.mjs --base http://localhost:8787
+
+      - name: Stage dist as /blog for lychee
+        run: mkdir -p site && ln -sfn ../dist site/blog
+
+      - name: Check internal links (offline)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --fallback-extensions html --root-dir ${{ github.workspace }}/site --no-progress 'dist/**/*.html'
+          fail: true
+
+  external-links:
+    name: External links (non-blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rebuild native install scripts
+        run: npm rebuild workerd esbuild
+
+      - name: Build
+        run: npm run build
+
+      - name: Stage dist as /blog for lychee
+        run: mkdir -p site && ln -sfn ../dist site/blog
+
+      - name: Check external links (online)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --max-concurrency 8 --timeout 20 --accept 200,201,204,206,301,302,307,308,403,429 --fallback-extensions html --root-dir ${{ github.workspace }}/site --no-progress 'dist/**/*.html'
+          fail: true
+
+  actionlint:
+    name: Lint workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run actionlint
+        uses: docker://rhysd/actionlint:1.7.7
+        with:
+          args: -color

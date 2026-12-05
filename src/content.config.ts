@@ -3,7 +3,11 @@ import { glob } from 'astro/loaders';
 import { postSchema } from './lib/schema';
 
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
+  // D32: personal/ is a drafts quarantine; excluded from prod so draft images never get bundled.
+  loader: glob({
+    pattern: ['**/*.{md,mdx}', ...(import.meta.env.PROD ? ['!personal/**'] : [])],
+    base: './src/content/posts',
+  }),
   schema: postSchema,
 });
 

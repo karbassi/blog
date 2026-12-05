@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Taxonomy check (AC5). Reads src/content/posts and dist/.
 //  (a) every non-draft post has >=1 tag; top-level posts only use the fixed vocabulary
-//      (posts under personal/ may also use "personal")
+//      (any post with `legacy: true` may also use "personal"), at most 3 tags per post
 //  (b) dist/tags/<tagSlug>/index.html exists for every used tag, plus tags, archive, notes, links indexes
 //  (c) each tag page links exactly the posts with that tag (/blog/<slug>/ links)
 //  (d) the archive links every published post
@@ -81,15 +81,16 @@ async function main() {
       continue;
     }
     if (data.draft === true) continue;
-    posts.push({ rel, slug: slugFor(file), tags: Array.isArray(data.tags) ? data.tags : [], personal: rel.startsWith('personal' + path.sep) });
+    posts.push({ rel, slug: slugFor(file), tags: Array.isArray(data.tags) ? data.tags : [], legacy: data.legacy === true });
   }
 
   // (a)
   for (const p of posts) {
     if (!p.tags.length) fail(`(a) no tags: ${p.rel}`);
+    if (p.tags.length > 3) fail(`(a) more than 3 tags (${p.tags.length}): ${p.rel}`);
     for (const t of p.tags) {
       if (typeof t !== 'string' || !t.trim()) fail(`(a) invalid tag in ${p.rel}`);
-      else if (!VOCAB.has(t) && !(p.personal && t === 'personal')) fail(`(a) tag "${t}" not in vocabulary: ${p.rel}`);
+      else if (!VOCAB.has(t) && !(p.legacy && t === 'personal')) fail(`(a) tag "${t}" not in vocabulary: ${p.rel}`);
     }
   }
 

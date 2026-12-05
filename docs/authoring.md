@@ -58,13 +58,29 @@ tags: [web]
 
 ## Tags
 
-Tags come from a fixed vocabulary: `mac`, `linux`, `windows`, `javascript`, `jquery`, `bash`, `git`, `web`, `css`, `ruby`, `apps`, `facebook`, `google`, `tips`, `humor`. Recovered personal posts under `personal/` may also use `personal`.
+Tags come from a fixed vocabulary: `mac`, `linux`, `windows`, `javascript`, `jquery`, `bash`, `git`, `web`, `css`, `ruby`, `apps`, `facebook`, `google`, `tips`, `humor`. Posts with `legacy: true` (the recovered personal posts) may also use `personal`.
 
 Use 1 to 3 tags per post. `scripts/check-taxonomy.mjs` fails on any other tag. To add a new tag, add it to the vocabulary in `scripts/check-taxonomy.mjs`.
 
 ## Drafts
 
 Set `draft: true`. Drafts show in `npm run dev` but are never built for production: no page, feed, sitemap or tag entries. `node scripts/check-drafts.mjs` (run after `npm run build`) fails if any draft leaks into `dist/`. Remove the line, or set it to `false`, to publish.
+
+Images in a top-level draft still get bundled into `dist/_astro/` even though the draft page is not built. Keep image-heavy drafts in dev until you publish them, or quarantine them in a folder under `src/content/posts/personal/` (see below). CI's `check-drafts` flags leaked images.
+
+## Recovered personal posts
+
+`src/content/posts/personal/` holds about 115 posts recovered from blog.karbassi.com (2004 to 2008). They are all drafts: `draft: true`, `legacy: true` and tag `personal`. 64 are excerpt-only and start with a "Recovered from a Wayback listing excerpt" comment. See `docs/refresh/personal-recovery-log.md` for how they were recovered and which ones could not be.
+
+Production builds skip `personal/` entirely, so draft images never ship. `npm run dev` shows them.
+
+To publish one:
+
+1. Review and edit it.
+2. Set `draft: false`.
+3. Move its folder from `src/content/posts/personal/` to `src/content/posts/`. The slug does not change.
+4. Keep `tags: [personal]`, which is allowed because the post has `legacy: true`.
+5. After deploy, run `node scripts/build-redirects.mjs` and `node scripts/sync-bulk-redirects.mjs --list blog_legacy` so the old blog.karbassi.com URL redirects to it. See `docs/refresh/cloudflare-redirects.md`.
 
 ## Rich pages
 
