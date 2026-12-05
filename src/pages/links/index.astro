@@ -10,7 +10,7 @@ const posts = (await getPublishedPosts()).filter((p) => p.data.type === 'link');
   <h1>Links</h1>
   {
     posts.length ? (
-      <ul class="post-list">
+      <ul class="post-list" role="list">
         {posts.map((entry) => <PostListItem entry={entry} />)}
       </ul>
     ) : (

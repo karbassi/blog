@@ -48,7 +48,7 @@ const pageTitle =
     </div>
     {
       data.tags.length > 0 && (
-        <ul class="tag-list">
+        <ul class="tag-list" role="list">
           {data.tags.map((t) => (
             <li><a href={`${base}/tags/${tagSlug(t)}/`}>{t}</a></li>
           ))}

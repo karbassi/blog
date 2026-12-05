@@ -7,7 +7,8 @@ const posts = await getPublishedPosts();
 ---
 
 <Base>
-  <ul class="post-list">
+  <h1 class="visually-hidden">All posts</h1>
+  <ul class="post-list" role="list">
     {posts.map((entry) => <PostListItem entry={entry} compact />)}
   </ul>
 </Base>

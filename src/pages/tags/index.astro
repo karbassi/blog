@@ -23,7 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   <h1>Tags</h1>
   {
     tags.length ? (
-      <ul class="tag-list">
+      <ul class="tag-list" role="list">
         {tags.map((t) => (
           <li>
             <a href={`${base}/tags/${t.slug}/`}>{t.name}</a> <span class="tag-count">({t.count})</span>

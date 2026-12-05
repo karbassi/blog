@@ -11,6 +11,8 @@ tags: [mac, web]
 
 Unicode does define some other characters which are sort of Mac-specific.
 
+<div class="table-scroll" tabindex="0" role="region" aria-label="Mac key symbol entity codes">
+
 | Character | Entity Code | Entity Name | Description               |
 |-----------|-------------|-------------|---------------------------|
 | ⌘         | `&#x2318`   | `&#8984`    | Command Key symbol        |
@@ -20,6 +22,8 @@ Unicode does define some other characters which are sort of Mac-specific.
 | ⇪         | `&#x21ea`   | `&#8682`    | Capslock symbol           |
 | ⏎         | `&#x23ce`   | `&#9166`    | Return symbol             |
 | ⌫         | `&#x232b`   | `&#9003`    | Delete / Backspace symbol |
+
+</div>
 
 **Note:** The Power Button and Shift Key are not Mac-specific. The power button is described as "broken circle with northwest arrow", or an escape character from ISO 9995-7. The shift key is described as an "outline up-arrow".
 
