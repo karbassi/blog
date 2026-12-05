@@ -623,6 +623,8 @@ Run started 2026-12-04 19:13 CST. Lead: Opus 5.5 (`claude-opus-5-5`), worktree `
 - D40 (step 3a must be committed before step 4): the route added to `wrangler.jsonc` at step 3a must be committed on this branch before the merge, or the first main deploy (`routes: []`) would drop the karbassi.com route.
 - Note: GitHub reports 42 Dependabot alerts on `main` (Jekyll-era Gemfile.lock). The Gemfile is deleted on this branch, so they close on merge.
 
+- Step 1 done (Ali OK'd, 2026-12-04 21:42 CST): `CLOUDFLARE_ACCOUNT_ID=fd74c6a36f06321a753ddc0d78b4c39d npx wrangler deploy` (the OAuth login sees two accounts, "Ali" and "We All Code"; the personal "Ali" account was used; the deploy secret at step 2 must be this ID). URL `https://blog.ali-fd7.workers.dev`, version `dd8ae0f0-0ae9-47c4-957b-2107a853ca98`. `check-urls --base https://blog.ali-fd7.workers.dev` 104/104; `/blog/free-games/` 302 → `/blog/`; QUnit legacy path 301; `/blog/nope/` 404. W3C feed validator on `/blog/feed.xml`: **valid**, warnings only (MissingAtomSelfLink, known from D27; DangerousStyleAttr/SecurityRisk from inline `style` in post HTML, Shiki).
+
 #### Cutover runbook (each ⚠ needs Ali's yes; run from this worktree)
 
 1. ⚠ First deploy (workers.dev only; `routes: []`): `npx wrangler login` (Ali, once), then `npx wrangler deploy`. Read the `https://blog.<subdomain>.workers.dev` URL from the output, then: `node scripts/check-urls.mjs --base https://blog.<subdomain>.workers.dev` (104/104). Also validate `https://blog.<subdomain>.workers.dev/blog/feed.xml` at validator.w3.org/feed (R26/D16).
