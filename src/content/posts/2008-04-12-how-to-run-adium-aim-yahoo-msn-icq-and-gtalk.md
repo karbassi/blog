@@ -5,7 +5,7 @@ type: article
 tags: [mac, apps]
 changes:
   - date: 2026-12-05
-    note: "The link to Apple's iChat feature page now points to an Internet Archive copy; Apple removed the page."
+    note: "Three links now point to Internet Archive copies: Apple's iChat feature page (Apple removed it), Adium (adiumx.com is gone; Adium moved to adium.im), and Meebo (shut down in 2012)."
 ---
 
 Being that not all locations allow all ports to be accessed through their gateway to the internet, sometimes you will run into problems in connecting to your <abbr title="Instant Messaging">IM</abbr> programs such as [iChat] or, even better, [Adium]. The following steps should work for [Pidgin].
@@ -51,7 +51,7 @@ Now, if you restart your Adium (or whatever client you are using), you should ha
 Some of the drawbacks to this method is that your data is being sent over an unsecured port, and therefore can be subject to any sniffers. If you are paranoid about your chats, I'd suggest using an online version such as [Meebo] which does go through HTTPS.
 
 [iChat]: https://web.archive.org/web/20080411063632/https://www.apple.com/macosx/features/ichat.html
-[Adium]: http://www.adiumx.com/
+[Adium]: https://web.archive.org/web/20080405101538/http://www.adiumx.com/
 [Pidgin]: https://www.pidgin.im/
 [List of TCP and UDP port]: https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers
 [Adium AIM]: /blog/assets/img/posts/2008-04-12/AdiumAIM.jpg "Adium AIM"
@@ -60,4 +60,4 @@ Some of the drawbacks to this method is that your data is being sent over an uns
 [Adium GTalk]: /blog/assets/img/posts/2008-04-12/AdiumGTalk.jpg "Adium GTalk"
 [Adium ICQ]: /blog/assets/img/posts/2008-04-12/AdiumICQ.jpg "Adium ICQ"
 [criticisms on wikipedia]: https://en.wikipedia.org/wiki/ICQ#Criticism
-[Meebo]: http://www.meebo.com/
+[Meebo]: https://web.archive.org/web/20080412022055/http://www.meebo.com/

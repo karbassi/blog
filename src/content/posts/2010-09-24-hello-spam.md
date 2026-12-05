@@ -3,6 +3,9 @@ title: "'Hello' spam clogging mailboxes"
 date: 2010-09-24
 type: article
 tags: [web]
+changes:
+  - date: 2026-12-05
+    note: "The Pullsoft link (HTML Power page) now points to an Internet Archive copy; pullsoft.com is a parked domain for sale. The pullsoft.com URL inside the decoded spam sample is unchanged."
 ---
 
 A new influx of spam is making its way around the internet in the form of a very simple "Hello" email and an attachment. Mainly they consist the subject "Hello" and an attachment. The attachment is just an HTML file with some 'encrypted' code in there. The file itself doesn't contain any viruses.
@@ -20,4 +23,4 @@ Things that I found funny about this:
 - Whoever created this spam wasn't smart enough to encrypt their own code. They used a tool provided by [Pullsoft]
 - They used a `meta refresh` rather than a Javascript `window.location=http://BADURL.HERE;`. They are already assuming the target has Javascript turned on to decrypt their "code".
 
-[Pullsoft]: https://www.pullsoft.com/htmlpower.htm
+[Pullsoft]: https://web.archive.org/web/20100715205256/https://www.pullsoft.com/htmlpower.htm

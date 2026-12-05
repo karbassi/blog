@@ -5,7 +5,7 @@ type: article
 tags: [mac, apps]
 changes:
   - date: 2026-12-05
-    note: "Eleven links to sites that are gone now point to Internet Archive copies: Quicksilver (blacktree.com); the TUAW, Lifehacker and YouTube Quicksilver guides (\"many other resources\"); Caffeine; the Mozilla Links \"Firefox vs. Safari\" article; Flip4Mac; iScrobbler's Last.fm group; iStrip; smcFanControl; and Colloquy."
+    note: "Twelve links to sites that are gone now point to Internet Archive copies: Quicksilver (blacktree.com); the TUAW, Lifehacker and YouTube Quicksilver guides (\"many other resources\"); Adium (adiumx.com, now adium.im); Caffeine; the Mozilla Links \"Firefox vs. Safari\" article; Flip4Mac; iScrobbler's Last.fm group; iStrip; smcFanControl; and Colloquy."
 ---
 
 A few friends of mine have recently switched over to Mac(Macintosh). I have been using my Macbook for some time now and have grown accustom to some applications. This will be a two part article. The following will be **free** applications.
@@ -53,7 +53,7 @@ I wouldn't suggest [Trimmit] for everyone, but for a select few, this is a must 
 [other]: https://web.archive.org/web/20080112011805/https://lifehacker.com/software/quicksilver/hack-attack-a-beginners-guide-to-quicksilver-247129.php
 [resources]: https://web.archive.org/web/20071021184854/https://www.youtube.com/watch?v=EBvFUhTqKK4
 [explain]: https://guides.macrumors.com/Quicksilver
-[Adium]: http://www.adiumx.com/
+[Adium]: https://web.archive.org/web/20080118033928/http://www.adiumx.com/
 [VLC]: https://www.videolan.org/vlc/
 [Growl]: http://growl.info
 [Caffeine]: https://web.archive.org/web/20080119202219/http://lightheadsw.com/caffeine/
