@@ -90,8 +90,12 @@ Three options, from least to most separate from the site.
 2. An `.astro` page in `src/pages/`. Full control over markup, outside the content collection (no feed or tag entry). `src/pages/foo.astro` is served at `/blog/foo/`.
 3. A raw HTML file in `public/`. Copied as-is, served at `/blog/<path>`. For example `public/posts/2009-12-17/flatten-qunit.html` is at `/blog/posts/2009-12-17/flatten-qunit`. Workers serve `/x.html` at `/x`, so link extensionless (as the QUnit pages in `public/posts/` do). Old `.html` URLs can be redirected in `public/_redirects`.
 
+## Markdown copies for LLMs
+
+Every published post also builds a plain-Markdown copy at `/blog/<slug>.md` (title, date, URL and tags header; front matter dropped; MDX `import`/`export` lines and component tags removed, text inside paired tags kept; root-relative URLs made absolute). Post pages link it with `<link rel="alternate" type="text/markdown">`. `/blog/llms.txt` (per https://llmstxt.org/) lists every published post's `.md`, and `/blog/llms-full.txt` holds all of them in one file. Code is in `src/lib/markdown.ts`; `scripts/check-llms.mjs` checks the output. An MDX component whose meaning lives only in the rendered page vanishes from the `.md`, so describe it in prose too.
+
 ## Preview and publish
 
 - Preview: `npm run dev`, then open `http://localhost:4321/blog/`.
-- Check before pushing: `npm run build`, then `node scripts/check-drafts.mjs`.
+- Check before pushing: `npm run build`, then `node scripts/check-drafts.mjs` and `node scripts/check-llms.mjs`.
 - Publish: push to `main`. Once the deploy workflow (`.github/workflows/deploy.yml`) is in place, that builds and deploys the site.

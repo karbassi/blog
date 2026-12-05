@@ -1,0 +1,55 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { cleanBody, llmsTxt, postMarkdown } from '../src/lib/markdown.ts';
+
+const mdx = readFileSync(new URL('../src/content/posts/2026-12-01-interactive-example.mdx', import.meta.url), 'utf8');
+const mdxBody = mdx.replace(/^---[\s\S]*?^---\n/m, '');
+
+test('MDX imports and components are stripped, code fences kept', () => {
+  const out = cleanBody(mdxBody);
+  assert.ok(!/^import /m.test(out.split('```')[0]), 'top-level import removed');
+  assert.ok(!out.includes('<Counter />'));
+  assert.ok(!out.includes('<Counter label="Taps" start={10} />\n\nThe component'));
+  assert.ok(out.includes('```mdx\nimport Counter'), 'import inside a fence survives');
+  assert.ok(out.includes('<Counter label="Taps" start={10} />\n```'), 'component inside a fence survives');
+  assert.ok(out.includes('independent instance of one component:\n\nThe component'));
+});
+
+test('paired JSX tags keep their text; lowercase HTML is untouched', () => {
+  assert.equal(cleanBody('<Note kind="tip">Hello <b>there</b></Note>'), 'Hello <b>there</b>');
+});
+
+test('root-relative URLs become absolute outside fences only', () => {
+  const body = ['![a](/blog/x.png)', '[ref]: /blog/y.png "T"', '<img src="/blog/z.png">', '```', '[c](/blog/keep)', '```'].join('\n');
+  const out = cleanBody(body);
+  assert.ok(out.includes('![a](https://karbassi.com/blog/x.png)'));
+  assert.ok(out.includes('[ref]: https://karbassi.com/blog/y.png "T"'));
+  assert.ok(out.includes('src="https://karbassi.com/blog/z.png"'));
+  assert.ok(out.includes('[c](/blog/keep)'));
+  assert.equal(cleanBody('[p](//cdn.example/x)'), '[p](//cdn.example/x)');
+});
+
+const post = {
+  title: 'Hello [world]',
+  slug: 'hello',
+  url: 'https://karbassi.com/blog/hello/',
+  date: new Date('2008-01-03T00:00:00Z'),
+  type: 'link',
+  linkUrl: 'https://example.com/',
+  tags: ['mac', 'bash'],
+  body: '---\nnot front matter\n',
+};
+
+test('postMarkdown has title + date header', () => {
+  const out = postMarkdown(post);
+  assert.ok(out.startsWith('# Hello [world]\n\nPublished: 2008-01-03  \nURL: https://karbassi.com/blog/hello/  \nLink: https://example.com/  \nTags: mac, bash\n\n'));
+});
+
+test('llms.txt shape', () => {
+  const out = llmsTxt([post]);
+  const lines = out.split('\n');
+  assert.match(lines[0], /^# /);
+  assert.match(lines[2], /^> /);
+  assert.ok(out.includes('- [Hello \\[world\\]](https://karbassi.com/blog/hello.md): 2008-01-03, link'));
+});

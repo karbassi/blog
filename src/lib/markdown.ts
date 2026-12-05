@@ -1,0 +1,104 @@
+// Plain-Markdown rendering of posts for LLMs: /blog/<slug>.md, /blog/llms.txt, /blog/llms-full.txt.
+// No astro:* imports so tests/markdown.test.mjs can load it directly with Node.
+
+export const ORIGIN = 'https://karbassi.com';
+export const SITE_TITLE = 'Mind Mining Medium';
+export const SITE_SUMMARY =
+  'Personal blog of Ali Karbassi, written since 2007: software, the web, tools and tinkering, plus short notes and links.';
+
+const FENCE = /^\s*(```|~~~)/;
+
+// Strip MDX-only syntax and make root-relative URLs absolute. Fenced code blocks are left untouched.
+export function cleanBody(body: string): string {
+  const out: string[] = [];
+  let fence: string | null = null;
+  for (const line of body.replace(/\r\n/g, '\n').split('\n')) {
+    const f = FENCE.exec(line);
+    if (fence) {
+      out.push(line);
+      if (f && f[1] === fence) fence = null;
+      continue;
+    }
+    if (f) {
+      fence = f[1];
+      out.push(line);
+      continue;
+    }
+    // MDX ESM: import/export statements at the start of a line.
+    if (/^(import|export)\s.+/.test(line)) continue;
+    out.push(absolutize(stripJsx(line)));
+  }
+  return out
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+// Remove JSX component tags (Capitalized names); keep any text between paired tags.
+function stripJsx(line: string): string {
+  return line
+    .replace(/<([A-Z][\w.]*)\b(?:[^>"'{}]|"[^"]*"|'[^']*'|\{[^}]*\})*?\/>/g, '')
+    .replace(/<\/?[A-Z][\w.]*\b(?:[^>"'{}]|"[^"]*"|'[^']*'|\{[^}]*\})*>/g, '')
+    .replace(/^\s+$/, '');
+}
+
+function absolutize(line: string): string {
+  return line
+    .replace(/(\]\(\s*<?)\/(?!\/)/g, `$1${ORIGIN}/`)
+    .replace(/^(\s*\[[^\]]+\]:\s*<?)\/(?!\/)/, `$1${ORIGIN}/`)
+    .replace(/(\s(?:src|href|poster)=)(["'])\/(?!\/)/gi, `$1$2${ORIGIN}/`);
+}
+
+export interface MdPost {
+  title: string;
+  slug: string;
+  url: string;
+  date: Date;
+  updated?: Date;
+  type: string;
+  linkUrl?: string;
+  tags: string[];
+  body: string;
+}
+
+const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+
+export function postMarkdown(p: MdPost): string {
+  const meta = [`Published: ${isoDay(p.date)}`];
+  if (p.updated) meta.push(`Updated: ${isoDay(p.updated)}`);
+  meta.push(`URL: ${p.url}`);
+  if (p.type === 'link' && p.linkUrl) meta.push(`Link: ${p.linkUrl}`);
+  if (p.tags.length) meta.push(`Tags: ${p.tags.join(', ')}`);
+  const body = cleanBody(p.body);
+  return `# ${p.title}\n\n${meta.join('  \n')}\n\n${body}\n`;
+}
+
+export function mdUrl(slug: string): string {
+  return `${ORIGIN}/blog/${slug}.md`;
+}
+
+export function llmsTxt(posts: MdPost[]): string {
+  const lines = [
+    `# ${SITE_TITLE}`,
+    '',
+    `> ${SITE_SUMMARY}`,
+    '',
+    `Every post below links to a plain-Markdown copy. The HTML version lives at the same path without \`.md\`. All posts in one file: ${ORIGIN}/blog/llms-full.txt`,
+    '',
+    '## Posts',
+    '',
+    ...posts.map((p) => `- [${p.title.replace(/[[\]]/g, '\\$&')}](${mdUrl(p.slug)}): ${isoDay(p.date)}${p.type !== 'article' ? `, ${p.type}` : ''}`),
+    '',
+    '## Optional',
+    '',
+    `- [RSS feed](${ORIGIN}/blog/feed.xml): full-content RSS 2.0`,
+    `- [JSON Feed](${ORIGIN}/blog/feed.json): full-content JSON Feed 1.1`,
+    '',
+  ];
+  return lines.join('\n');
+}
+
+export function llmsFullTxt(posts: MdPost[]): string {
+  const head = `# ${SITE_TITLE}\n\n> ${SITE_SUMMARY}\n\n${posts.length} posts, newest first.\n`;
+  return [head, ...posts.map(postMarkdown)].join('\n---\n\n');
+}
