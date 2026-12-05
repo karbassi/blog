@@ -5,7 +5,7 @@ type: article
 tags: [apps]
 ---
 
-[![Passage Screenshot][1]](https://hcsoftware.sourceforge.net/passage/)
+[![Passage Screenshot]](https://hcsoftware.sourceforge.net/passage/)
 
 It's been a long while since I've sat down and played a video game, especially on my macbook. Today I ran into a simple, yet very thought-provoking game, [Passage]. Albeit, the game can be played on Windows, Linux, and Mac.  As you can see in the screenshot above, it's a 8-bit type game with simple controls. I highly suggest you play the game once, then read the [Creator's Statement]. An excerpt is below:
 
