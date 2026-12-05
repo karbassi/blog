@@ -8,3 +8,7 @@
 
 /blog/llms-full.txt
   Content-Type: text/plain; charset=utf-8
+
+/blog/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
