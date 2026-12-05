@@ -1,0 +1,10 @@
+# Workers static assets drop the charset in production (wrangler dev adds it), so browsers would
+# read these UTF-8 text files as windows-1252. Checked by scripts/check-llms.mjs and the CI curl probe.
+/blog/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/blog/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/blog/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
