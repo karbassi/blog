@@ -12,43 +12,92 @@ const FENCE_OPEN = /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/;
 const FENCE_CLOSE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/;
 
 // Strip MDX-only syntax and make root-relative URLs absolute. Fenced code blocks are left untouched.
+// Reference links are inlined so llms-full.txt can concatenate posts without label collisions.
 export function cleanBody(body: string): string {
-  const out: string[] = [];
-  let prose: string[] = [];
-  const flush = () => {
-    if (prose.length) out.push(cleanProse(prose));
-    prose = [];
+  const segments: { code: boolean; lines: string[] }[] = [];
+  const push = (code: boolean, line: string) => {
+    const last = segments[segments.length - 1];
+    if (last && last.code === code) last.lines.push(line);
+    else segments.push({ code, lines: [line] });
   };
   let fence: string | null = null;
   for (const line of body.replace(/\r\n/g, '\n').split('\n')) {
     if (fence) {
-      out.push(line);
+      push(true, line);
       const c = FENCE_CLOSE.exec(line);
       if (c && c[1][0] === fence[0] && c[1].length >= fence.length) fence = null;
       continue;
     }
     const o = FENCE_OPEN.exec(line);
     if (o) {
-      flush();
       fence = o[1];
-      out.push(line);
+      // A new code segment even if the previous fence just closed.
+      segments.push({ code: true, lines: [line] });
       continue;
     }
-    prose.push(line);
+    push(false, line);
   }
-  flush();
+  const defs = new Map<string, string>();
+  for (const s of segments) {
+    if (s.code) continue;
+    s.lines = s.lines.filter((l) => {
+      const d = REF_DEF.exec(l);
+      if (!d) return true;
+      const key = refKey(d[1]);
+      if (!defs.has(key)) defs.set(key, inlineTarget(d[2], d[3]));
+      return false;
+    });
+  }
+  const out = segments.map((s) => (s.code ? s.lines.join('\n') : cleanProse(s.lines, defs)));
   return out.join('\n').replace(/^\s*\n|\n\s*$/g, '');
 }
 
 // A run of non-fenced lines: drop MDX ESM lines, strip JSX tags (which may span lines), absolutize
-// URLs, collapse blank-line runs. Fenced code never comes through here, so its blank lines survive.
-function cleanProse(lines: string[]): string {
+// URLs, inline reference links, collapse blank-line runs. Fenced code never comes through here.
+function cleanProse(lines: string[], defs: Map<string, string>): string {
   const text = lines.filter((l) => !/^(import|export)\s.+/.test(l)).join('\n');
   return stripJsx(text)
     .split('\n')
-    .map(absolutize)
+    .map((l) => inlineRefs(absolutize(l), defs))
     .filter((l, i, all) => l !== '' || i === 0 || all[i - 1] !== '')
     .join('\n');
+}
+
+const REF_DEF = /^ {0,3}\[([^\]]+)\]:[ \t]*(<[^>]*>|\S+)(?:[ \t]+("(?:[^"\\]|\\.)*"|'[^']*'|\([^)]*\)))?[ \t]*$/;
+// Link text may hold one level of brackets (e.g. an image inside a link).
+const REF_USE = /(!?)\[((?:[^[\]]|\[[^[\]]*\](?:\([^)]*\))?)*)\](?:\[([^[\]]*)\])?(?![(:[])/g;
+
+const refKey = (label: string) => label.trim().replace(/\s+/g, ' ').toLowerCase();
+
+function inlineTarget(rawUrl: string, rawTitle?: string): string {
+  let url = rawUrl.startsWith('<') ? rawUrl.slice(1, -1) : rawUrl;
+  if (url.startsWith('/') && !url.startsWith('//')) url = ORIGIN + url;
+  const dest = /[\s()]/.test(url) ? `<${url}>` : url;
+  if (!rawTitle) return dest;
+  const inner = rawTitle.slice(1, -1);
+  const title = rawTitle[0] === '"' ? inner : inner.replace(/"/g, '\\"');
+  return `${dest} "${title}"`;
+}
+
+// Replace [text][label], [label][], [label] and their image forms when the label is defined.
+// Inline code spans are left alone.
+function inlineRefs(line: string, defs: Map<string, string>): string {
+  if (!defs.size || !line.includes('[')) return line;
+  return line
+    .split(/(`+[^`]*`+)/)
+    .map((part, i) => {
+      if (i % 2) return part;
+      for (let pass = 0; pass < 3; pass++) {
+        const next = part.replace(REF_USE, (m, bang: string, text: string, label?: string) => {
+          const target = defs.get(refKey(label || text));
+          return target ? `${bang}[${text}](${target})` : m;
+        });
+        if (next === part) break;
+        part = next;
+      }
+      return part;
+    })
+    .join('');
 }
 
 // Remove JSX component tags (Capitalized names); keep any text between paired tags.

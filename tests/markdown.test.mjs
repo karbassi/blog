@@ -21,10 +21,10 @@ test('paired JSX tags keep their text; lowercase HTML is untouched', () => {
 });
 
 test('root-relative URLs become absolute outside fences only', () => {
-  const body = ['![a](/blog/x.png)', '[ref]: /blog/y.png "T"', '<img src="/blog/z.png">', '```', '[c](/blog/keep)', '```'].join('\n');
+  const body = ['![a](/blog/x.png) ![r][ref]', '[ref]: /blog/y.png "T"', '<img src="/blog/z.png">', '```', '[c](/blog/keep)', '```'].join('\n');
   const out = cleanBody(body);
   assert.ok(out.includes('![a](https://karbassi.com/blog/x.png)'));
-  assert.ok(out.includes('[ref]: https://karbassi.com/blog/y.png "T"'));
+  assert.ok(out.includes('![r](https://karbassi.com/blog/y.png "T")'));
   assert.ok(out.includes('src="https://karbassi.com/blog/z.png"'));
   assert.ok(out.includes('[c](/blog/keep)'));
   assert.equal(cleanBody('[p](//cdn.example/x)'), '[p](//cdn.example/x)');
@@ -83,4 +83,30 @@ test('JSX props with nested braces, strings and > are stripped', () => {
 
 test('escaped quotes inside JS expressions do not end the string early', () => {
   assert.equal(cleanBody('<X label={"a \\" } b"} />Tail'), 'Tail');
+});
+
+test('reference links become inline so concatenated posts cannot share labels', () => {
+  const body = [
+    'See ![1] and [the docs][Docs] or [Docs][] and [docs].',
+    '[![logo][1]][docs] and `[1]` and [unknown] stay.',
+    '```',
+    '[1]: /in/code',
+    '![1]',
+    '```',
+    '',
+    '[1]: /blog/a.png "Shot \\"one\\""',
+    '[docs]: <https://example.com/x y> \'Title\'',
+  ].join('\n');
+  const out = cleanBody(body);
+  assert.equal(
+    out,
+    [
+      'See ![1](https://karbassi.com/blog/a.png "Shot \\"one\\"") and [the docs](<https://example.com/x y> "Title") or [Docs](<https://example.com/x y> "Title") and [docs](<https://example.com/x y> "Title").',
+      '[![logo](https://karbassi.com/blog/a.png "Shot \\"one\\"")](<https://example.com/x y> "Title") and `[1]` and [unknown] stay.',
+      '```',
+      '[1]: /in/code',
+      '![1]',
+      '```',
+    ].join('\n'),
+  );
 });
