@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
 import { getContainerRenderer as getMdxContainerRenderer } from '@astrojs/mdx';
-import { excerptOf, getPublishedPosts, postUrl, slugOf, type Post } from '../lib/posts';
+import { excerptOf, getPublishedPosts, postUrl, titleOf } from '../lib/posts';
 
 const ORIGIN = 'https://karbassi.com';
 
@@ -15,12 +15,6 @@ function absolutize(html: string): string {
     /(\s(?:src|href|poster|data-src)=)(["'])\/(?!\/)([^"']*)\2/gi,
     (_m, attr: string, q: string, rest: string) => `${attr}${q}${ORIGIN}/${rest}${q}`,
   );
-}
-
-function titleOf(entry: Post): string {
-  if (entry.data.title) return entry.data.title;
-  const text = excerptOf(entry, 200).slice(0, 60).trim();
-  return text || slugOf(entry);
 }
 
 export async function GET(context: APIContext) {

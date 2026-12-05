@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { ORIGIN, type MdPost } from './markdown';
 
 export type Post = CollectionEntry<'posts'>;
 
@@ -80,4 +81,25 @@ export function excerptOf(entry: Post, max = 200): string {
   const text = clean(prose ?? '') || fallback() || '';
   if (text.length <= max) return text;
   return text.slice(0, max).replace(/\s+\S*$/, '') + '…';
+}
+
+export function titleOf(entry: Post): string {
+  if (entry.data.title) return entry.data.title;
+  const text = excerptOf(entry, 200).slice(0, 60).trim();
+  return text || slugOf(entry);
+}
+
+export function toMdPost(entry: Post): MdPost {
+  const { data } = entry;
+  return {
+    title: titleOf(entry),
+    slug: slugOf(entry),
+    url: new URL(postUrl(entry), ORIGIN).href,
+    date: data.date,
+    updated: data.updated,
+    type: data.type,
+    linkUrl: data.link_url,
+    tags: data.tags,
+    body: entry.body ?? '',
+  };
 }
