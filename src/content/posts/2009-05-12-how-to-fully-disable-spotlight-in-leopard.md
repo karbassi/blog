@@ -7,47 +7,47 @@ tags: [mac, bash]
 
 **Warning:** This is changing system settings that may or may not be attached to other tools. After an extensive search on the internet, one of these tools affected by the following steps is [TimeMachine] / [TimeCapsule]. If you are using them, I would **not** follow these steps. Rule of thumb: if you think it will mess up your system and you don't want to worry about that, don't do it.
 
-### Quick way
+## Quick way
 
-#### Disable
+### Disable
 
 ```bash
 sudo launchctl unload -w "/System/Library/LaunchDaemons/com.apple.metadata.mds.plist"
 sudo launchctl unload -w "/System/Library/LaunchAgents/com.apple.Spotlight.plist"
 ```
 
-#### Re-enable
+### Re-enable
 
 ```bash
 sudo launchctl load -w "/System/Library/LaunchDaemons/com.apple.metadata.mds.plist"
 sudo launchctl load -w "/System/Library/LaunchAgents/com.apple.Spotlight.plist"
 ```
 
-### Explanation
+## Explanation
 
-#### Stop and disable the background server
+### Stop and disable the background server
 
-##### Kill the Daemon
+#### Kill the Daemon
 
 ```bash
 sudo launchctl unload -w "/System/Library/LaunchDaemons/com.apple.metadata.mds.plist"
 ```
 
-##### Re-enable the Daemon
+#### Re-enable the Daemon
 
 ```bash
 sudo launchctl load -w "/System/Library/LaunchDaemons/com.apple.metadata.mds.plist"
 ```
 
-#### Stop and disable the spotlight application itself
+### Stop and disable the spotlight application itself
 
-##### Kill the Agent
+#### Kill the Agent
 
 ```bash
 sudo launchctl unload -w "/System/Library/LaunchAgents/com.apple.Spotlight.plist"
 ```
 
-##### Re-enable the Agent
+#### Re-enable the Agent
 
 ```bash
 sudo launchctl load -w "/System/Library/LaunchAgents/com.apple.Spotlight.plist"
@@ -55,7 +55,7 @@ sudo launchctl load -w "/System/Library/LaunchAgents/com.apple.Spotlight.plist"
 
 You may get an error on the last command; just ignore it.
 
-### What it does
+## What it does
 
 We stop the process from running and tell the system to fully disable it.
 
@@ -69,7 +69,7 @@ Now we need to stop the agent for the user and everyone else.
 sudo launchctl unload -w "/System/Library/LaunchAgents/com.apple.Spotlight.plist"
 ```
 
-### The re-enable Spotlight back again
+## The re-enable Spotlight back again
 
 If you need to re-enable the process, you can run the following line.
 

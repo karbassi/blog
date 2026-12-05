@@ -21,7 +21,7 @@ With an array of less than 150 elements, it is much faster than Dustin Diaz's [i
 
 The only downside with my function is that it becomes much slower after the array length is larger than 150 elements. So, if you have a small array, go ahead and use this, otherwise use Dustin's.
 
-### Times
+## Times
 
 | Array Length | small_search | in_array    |
 |--------------|--------------|-------------|

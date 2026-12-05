@@ -11,7 +11,7 @@ While working on my current project I needed a way to turn a heavily nested arra
 
 However, with [reduce] being implemented only in JavaScript 1.8 and not wanting to include a whole JavaScript library to do one task, I decided to write my own. You may want to take a look at the [QUnit testing page].
 
-### Native Function
+## Native Function
 
 ```javascript
 function flatten(array){
@@ -33,7 +33,7 @@ var value = flatten(given);
 // 'value' => [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
 ```
 
-### Array Object Extend:
+## Array Object Extend:
 
 ```javascript
 Array.prototype.flatten = function flatten(){

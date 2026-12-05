@@ -11,31 +11,31 @@ Now, we know that all internet access points (WiFi spots, hotels, etc)  will all
 
 So, we're going to switch our Adium to connect through 80 and 443 (secure HTTP, or HTTPS as most refer to it as).
 
-### AIM
+## AIM
 
 ![Adium AIM]
 
 Let's start with the most common messenger, AIM . Set the **port to 443** and the server should be the default for your application. At the time of this it is **login.oscar.aol.com**.
 
-### YIM
+## YIM
 
 ![Adium YIM]
 
 For Yahoo, set the **port to 80** and login server to **scs.msg.yahoo.com**.
 
-### MSN
+## MSN
 
 ![Adium MSN]
 
 For MSN , set the **port to 80** and the login server to **messenger.hotmail.com**. Also check the "**Connect via HTTP**" box. This allows access through port 80.
 
-### Google Talk
+## Google Talk
 
 ![Adium GTalk]
 
 For Google Talk, or I'd imagine any Jabber network, set the Transport Layer Security. Also be sure to check **"Force old-style SSL"** and **"Require SSL/TLS"**. If you check "Do strict certificate checks", you will get a message box every time you try to load up Adium to accept a certificate. I have left this on, but I do know for a fact if you uncheck this, that message will not bother you again.
 
-### ICQ
+## ICQ
 
 ![Adium ICQ]
 
@@ -43,7 +43,7 @@ Lastly, if you are still using ICQ, you can set your **port to 443** and login s
 
 Now, if you restart your Adium (or whatever client you are using), you should have connection to the IM protocols.
 
-### Draw backs
+## Draw backs
 
 Some of the drawbacks to this method is that your data is being sent over an unsecured port, and therefore can be subject to any sniffers. If you are paranoid about your chats, I'd suggest using an online version such as [Meebo] which does go through HTTPS.
 

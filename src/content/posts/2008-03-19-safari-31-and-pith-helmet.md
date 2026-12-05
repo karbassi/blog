@@ -10,7 +10,7 @@ Recently Apple updated their browser Safari to version 3.1. It does boast new fe
 Now, one of my favorite Safari hacks has been Pith Helmet and with the
 new update, it is considered "broken."
 
-### Here’s how to fix it:
+## Here’s how to fix it:
 
 1. Quit Safari.
 
