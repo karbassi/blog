@@ -543,3 +543,40 @@ pre code {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   Cross-document view transitions (progressive enhancement; pure CSS).
+   Unsupported browsers (e.g. Firefox) ignore this and navigate normally.
+   ========================================================================== */
+@view-transition {
+  navigation: auto;
+}
+
+/* Persistent header: own transition group so it stays put instead of cross-fading with the page. */
+header[role='banner'] {
+  view-transition-name: site-header;
+}
+
+/* Short, subtle cross-fade for the page content. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.15s;
+  animation-timing-function: ease-out;
+}
+
+/* Header is identical on every page: no cross-fade, no motion. */
+::view-transition-group(site-header) {
+  animation-duration: 0s;
+}
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Reduced motion: no transition at all, plain navigation. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
