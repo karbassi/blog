@@ -32,8 +32,8 @@ export function postUrl(entry: Post): string {
 
 export function formatDate(d: Date): string {
   return d.toLocaleDateString('en-US', {
-    month: 'long',
-    day: '2-digit',
+    month: 'short',
+    day: 'numeric',
     year: 'numeric',
     timeZone: 'UTC',
   });

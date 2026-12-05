@@ -322,21 +322,19 @@ footer p {
   text-decoration: underline;
 }
 
-/* Old-post note (added to .post-meta by public/old-post.js) */
-.post-meta:has(.old-post) {
-  flex-wrap: nowrap; /* the note never adds a line, so it can't shift the page */
+/* Post age: "(19 years ago)" appended to .post-meta by public/old-post.js */
+.post-age {
+  margin-left: calc(0.25em - 0.6rem); /* a word space after the date, not the .post-meta flex gap */
+  color: var(--muted);
 }
-.post-meta:has(.old-post) > :not(.old-post) {
-  flex-shrink: 0;
-}
+
+/* Static line on posts 5+ years old (rendered at build time, so nothing shifts) */
 .old-post {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 0.875em;
-  padding: 0 0.4em;
+  display: inline-block;
+  margin: 0.25rem 0 1rem;
+  padding: 0.1em 0.5em;
   border-radius: 4px;
+  font-size: 0.875em;
   background: var(--accent-bg);
   color: var(--accent-fg);
 }
