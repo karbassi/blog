@@ -37,16 +37,18 @@ export function cleanBody(body: string): string {
     prose.push(line);
   }
   flush();
-  return out
-    .join('\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+  return out.join('\n').replace(/^\s*\n|\n\s*$/g, '');
 }
 
-// A run of non-fenced lines: drop MDX ESM lines, strip JSX tags (which may span lines), absolutize URLs.
+// A run of non-fenced lines: drop MDX ESM lines, strip JSX tags (which may span lines), absolutize
+// URLs, collapse blank-line runs. Fenced code never comes through here, so its blank lines survive.
 function cleanProse(lines: string[]): string {
   const text = lines.filter((l) => !/^(import|export)\s.+/.test(l)).join('\n');
-  return stripJsx(text).split('\n').map(absolutize).join('\n');
+  return stripJsx(text)
+    .split('\n')
+    .map(absolutize)
+    .filter((l, i, all) => l !== '' || i === 0 || all[i - 1] !== '')
+    .join('\n');
 }
 
 // Remove JSX component tags (Capitalized names); keep any text between paired tags.

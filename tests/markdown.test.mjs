@@ -65,3 +65,12 @@ test('multiline JSX tags are stripped; text between paired tags kept', () => {
   const body = ['Before', '', '<Counter', '  label="Taps"', '  start={10}', '/>', '', '<Note', '  kind="tip"', '>', 'Inside text', '</Note>', '', 'After'].join('\n');
   assert.equal(cleanBody(body), ['Before', '', 'Inside text', '', 'After'].join('\n'));
 });
+
+test('blank-line runs inside fences are preserved; prose runs collapse', () => {
+  const body = ['A', '', '', '', 'B', '```js', 'x();', '', '', '', 'y();', '```'].join('\n');
+  assert.equal(cleanBody(body), ['A', '', 'B', '```js', 'x();', '', '', '', 'y();', '```'].join('\n'));
+});
+
+test('blank-line run right before a fence collapses to one', () => {
+  assert.equal(cleanBody(['A', '', '', '', '```', 'x', '```'].join('\n')), ['A', '', '```', 'x', '```'].join('\n'));
+});
