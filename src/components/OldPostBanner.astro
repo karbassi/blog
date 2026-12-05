@@ -1,10 +1,13 @@
 ---
 interface Props {
-  year: number;
+  date: Date;
+  old: boolean;
 }
-const { year } = Astro.props;
+const { date, old } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
 
-<aside class="old-post-banner" role="note">
-  This post is from {year}, more than 5 years ago. Links, tools and advice may be out of date.
+<aside class="old-post-banner" role="note" data-date={date.toISOString()} hidden={!old}>
+  This post is from {date.getUTCFullYear()}, more than 5 years ago. Links, tools and advice may be out of date.
 </aside>
+<script is:inline src={`${base}/old-post.js`}></script>

@@ -21,7 +21,7 @@ const pageTitle =
 
 <Base title={pageTitle} description={excerpt} type="article">
   <article class={`single h-entry ${data.type}`}>
-    {old && <OldPostBanner year={data.date.getUTCFullYear()} />}
+    <OldPostBanner date={data.date} old={old} />
     <slot name="banner" />
     {data.title && <h1 class="p-name">{data.title}</h1>}
     <p class="post-meta">
