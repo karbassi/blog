@@ -6,21 +6,25 @@ export const SITE_TITLE = 'Mind Mining Medium';
 export const SITE_SUMMARY =
   'Personal blog of Ali Karbassi, written since 2007: software, the web, tools and tinkering, plus short notes and links.';
 
-const FENCE = /^\s*(```|~~~)/;
+// CommonMark fences: an opening run of 3+ backticks (info string without backticks) or tildes;
+// closed only by a run of the same character, at least as long, followed by nothing but whitespace.
+const FENCE_OPEN = /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/;
+const FENCE_CLOSE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/;
 
 // Strip MDX-only syntax and make root-relative URLs absolute. Fenced code blocks are left untouched.
 export function cleanBody(body: string): string {
   const out: string[] = [];
   let fence: string | null = null;
   for (const line of body.replace(/\r\n/g, '\n').split('\n')) {
-    const f = FENCE.exec(line);
     if (fence) {
       out.push(line);
-      if (f && f[1] === fence) fence = null;
+      const c = FENCE_CLOSE.exec(line);
+      if (c && c[1][0] === fence[0] && c[1].length >= fence.length) fence = null;
       continue;
     }
-    if (f) {
-      fence = f[1];
+    const o = FENCE_OPEN.exec(line);
+    if (o) {
+      fence = o[1];
       out.push(line);
       continue;
     }

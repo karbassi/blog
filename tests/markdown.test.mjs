@@ -53,3 +53,10 @@ test('llms.txt shape', () => {
   assert.match(lines[2], /^> /);
   assert.ok(out.includes('- [Hello \\[world\\]](https://karbassi.com/blog/hello.md): 2008-01-03, link'));
 });
+
+test('fences: longer opening run is only closed by a run at least as long with no info string', () => {
+  const body = ['````md', '```mdx', "import X from './x';", '<X />', '```', '````', '', "import Y from './y';"].join('\n');
+  assert.equal(cleanBody(body), ['````md', '```mdx', "import X from './x';", '<X />', '```', '````'].join('\n'));
+  const tilde = ['~~~', '```', 'import A from "a";', '~~~'].join('\n');
+  assert.equal(cleanBody(tilde), tilde);
+});
