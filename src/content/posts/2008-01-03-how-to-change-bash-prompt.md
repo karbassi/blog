@@ -22,6 +22,8 @@ export PS2=" > "
 
 There are a lot of possible things you can enter. Here are some of them that work well:
 
+<div class="table-scroll" tabindex="0" role="region" aria-label="Bash prompt escape sequences">
+
 | Command |                Description                |        Example        |
 |:-------:|:-----------------------------------------:|:---------------------:|
 | \a      | ASCII bell character                      | --                    |
@@ -36,6 +38,8 @@ There are a lot of possible things you can enter. Here are some of them that wor
 | \@      | current time (12-hour AM/PM format)       | 1:16 PM               |
 | \n      | new line                                  | --                    |
 | \\      | print a backslash                         | \                     |
+
+</div>
 
 Table via [MacDevCenter.com].
 

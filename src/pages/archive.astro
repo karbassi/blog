@@ -21,7 +21,7 @@ const md = (d: Date) =>
     years.map(([year, items]) => (
       <section class="archive-year">
         <h2>{year}</h2>
-        <ul class="post-list">
+        <ul class="post-list" role="list">
           {items.map((p) => (
             <li class="archive-item">
               <time datetime={p.data.date.toISOString()}>{md(p.data.date)}</time>{' '}
