@@ -6,7 +6,8 @@ export default defineConfig({
   site: 'https://karbassi.com',
   base: '/blog',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  // Inline the ~3KB stylesheet: one fewer render-blocking request on every page.
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [mdx(), sitemap()],
 
   markdown: {
