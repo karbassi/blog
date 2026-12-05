@@ -73,8 +73,8 @@ jobs:
           trap 'status=$?; kill "$(cat "$RUNNER_TEMP/wrangler.pid")" 2>/dev/null || true; if [ "$status" -ne 0 ]; then cat "$RUNNER_TEMP/wrangler.log"; fi' EXIT
           npx wait-on -t 90000 http-get://localhost:8787/blog/
           node scripts/check-urls.mjs --base http://localhost:8787
-          md=$(cd dist && ls ./*.md | head -1)
-          curl -fsSI "http://localhost:8787/blog/${md#./}" | grep -qi '^content-type: text/markdown; charset=utf-8' || { echo "::error::.md not served as text/markdown; charset=utf-8"; exit 1; }
+          md=$(find dist -maxdepth 1 -name '*.md' -print -quit)
+          curl -fsSI "http://localhost:8787/blog/${md#dist/}" | grep -qi '^content-type: text/markdown; charset=utf-8' || { echo "::error::.md not served as text/markdown; charset=utf-8"; exit 1; }
           curl -fsSI http://localhost:8787/blog/llms.txt | grep -qi '^content-type: text/plain; charset=utf-8' || { echo "::error::llms.txt not served as text/plain; charset=utf-8"; exit 1; }
 
       - name: Stage dist as /blog for lychee
